@@ -652,9 +652,21 @@
     --u: 1.08px;
   }
 
+  /* On a phone the supporting books are as large as the roles: at two thirds, the thin
+     notebook was a 28px target. */
   .cv-pile--small .xp-pile,
   .cv-pile--small .xp-desk__board {
-    --u: 0.95px;
+    --u: 1.08px;
+  }
+}
+
+/* Fingers: the book on top of each pile has nothing above it, so its target reaches up to
+   44px (the thin notebook most of all). The books beneath touch, and keep their own height. */
+@media (any-pointer: coarse) {
+  .cv-desk .xp-pile__item:first-child .xp-book::after {
+    content: '';
+    position: absolute;
+    inset: -14px 0 0;
   }
 }
 

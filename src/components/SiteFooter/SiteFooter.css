@@ -21,7 +21,7 @@
   column-gap: var(--space-lg);
   min-height: var(--footer-h, 5.75rem);
   /* above it, the breathing space after the room (--hero-gap, App.css) */
-  padding: var(--hero-gap, 1.25rem) 0 var(--space-sm);
+  padding: var(--hero-gap, 1.25rem) 0 calc(var(--space-sm) + env(safe-area-inset-bottom));
 }
 
 /* secondary: small and faint */
@@ -227,9 +227,78 @@
   }
 }
 
-/* The time left: steady digits, so the line doesn't jitter as they change. */
+.player__note {
+  stroke-width: 1.3;
+}
+
+.player__note-head {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The name, and the time left small at its right: steady digits, so nothing jitters as they change. */
+.player__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.player__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .player__left {
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
+  color: var(--on-sleeve-2);
+}
+
+/* While the music plays, four small bars bounce beside "Lo-fi beats". */
+.player__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.625rem;
+  margin-right: 0.4rem;
+}
+
+.player__eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--on-sleeve);
+  transform-origin: 50% 100%;
+  animation: player-eq 0.9s ease-in-out infinite;
+}
+
+.player__eq i:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.player__eq i:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.player__eq i:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+@keyframes player-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 .player__body {
@@ -495,6 +564,44 @@ a.player__title:hover {
     animation: none;
     opacity: 0.6;
   }
+
+  /* the bars stand still at different heights, like a level meter */
+  .player__eq i {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+  .player__eq i:nth-child(2) {
+    transform: scaleY(1);
+  }
+  .player__eq i:nth-child(3) {
+    transform: scaleY(0.45);
+  }
+}
+
+/* Fingers: the small buttons keep their look, but each answers a 44px square around it
+   (the play button's from its 32px drop of glass, the quiet icons' from 28px). Their
+   reaches overlap a little between neighbours; the nearer button wins. */
+@media (any-pointer: coarse) {
+  .player__buttons {
+    gap: 0.35rem;
+  }
+
+  .player__tool,
+  .player__button {
+    position: relative;
+  }
+
+  .player__tool::after,
+  .player__button::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
+
+  .player__button::after {
+    inset: -6px;
+  }
 }
 
 /* ── Phone: the player, then the copyright beneath it ── */
@@ -505,7 +612,8 @@ a.player__title:hover {
       'player'
       'copy';
     row-gap: var(--space-md);
-    padding: var(--space-md) var(--gutter) var(--space-lg);
+    /* the copyright line stays clear of the home indicator */
+    padding: var(--space-md) var(--gutter) calc(var(--space-lg) + env(safe-area-inset-bottom));
   }
 
   .player {
