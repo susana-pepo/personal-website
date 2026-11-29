@@ -198,16 +198,16 @@
       "hitFromY": 185
     },
     {
-      "$comment": "The phone on the desk (it opens My apps; tooltip “Apps I’ve built”): Susana's own artwork, built by scripts/build-phone.py with its screen asleep and a soft contact shadow baked in; glow/phone-sheen.webp is the screen awake, faded in on hover with a small buzz (HeroScene.css). Lies at the desk's front right, under the curve of the cat's tail: with the coffee at the front left and the cat behind them it makes an open triangle, and its near edge lines up with the coffee's coaster.",
+      "$comment": "The phone on the desk (it opens My apps; tooltip “Apps I’ve built”): Susana's own artwork, built by scripts/build-phone.py with its screen asleep and a soft contact shadow baked in; glow/phone-sheen.webp is the screen awake: faintly lit at rest, like an always-on display, and fully on hover with a small buzz (HeroScene.css). Lies at the desk's front right, under the curve of the cat's tail: with the coffee at the front left and the cat behind them it makes an open triangle, and its near edge lines up with the coffee's coaster.",
       "id": "phone",
       "src": "/media/scene/phone.webp",
       "intrinsic": [
         450,
         375
       ],
-      "x": 1704,
-      "y": 840,
-      "width": 130,
+      "x": 1682,
+      "y": 828,
+      "width": 152,
       "z": 9,
       "glow": {
         "rest": 0.6,

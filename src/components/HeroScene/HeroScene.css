@@ -270,15 +270,16 @@
 }
 
 /*
- * The phone on the desk (it opens My apps). Its screen sleeps: the sheen is the screen awake
- * (scripts/build-phone.py), hidden at rest and laid over it plainly, not blended. Pointed at, the
+ * The phone on the desk (it opens My apps). Its screen dozes: the sheen is the screen awake
+ * (scripts/build-phone.py), faint at rest and laid over it plainly, not blended. Pointed at, the
  * phone answers like a phone: a short double buzz, as a haptic tap feels, and its screen wakes
  * and lights up; let go, the screen dims slowly, as a phone's does. The buzz is a tiny turn and
  * shift about its middle, on the art and the screen together (the halo stays still: it is light,
  * not the phone). Only transform and opacity move. No buzz with reduced motion or on touch.
  */
+/* At rest the screen glows faintly, like an always-on display, so the phone reads as a phone. */
 .scene-object--phone .scene-object__sheen {
-  opacity: 0;
+  opacity: 0.3;
   mix-blend-mode: normal;
   transition: opacity 700ms var(--ease-out);
 }

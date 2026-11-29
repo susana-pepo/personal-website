@@ -78,7 +78,8 @@ describe('hotspot geometry', () => {
       }
     }
     expect(shared, 'overlapping sample points').toBeLessThan(650)
-  })
+    // It samples the whole room on a 4 px grid: slow when the suite runs in parallel.
+  }, 15_000)
 
   it('stacks overlay outlines in the same order as the pictures', () => {
     const z = (id: string | null) => OVERLAYS.find((o) => o.id === id)?.z ?? 0

@@ -333,7 +333,7 @@ bold or an italic.
   named, and on the podcast shelf its kind is not repeated ("Podcast" is never shown as a label).
 - **My apps: a store, a little.** Opened by the phone lying on the desk in front of the cat
   (tooltip "Apps I've built"). The phone is Susana's own painting (`scripts/build-phone.py`):
-  its screen sleeps at rest; pointed at, it gives a short double buzz like a haptic tap and its
+  its screen glows faintly at rest, like an always-on display; pointed at, it gives a short double buzz like a haptic tap and its
   screen wakes (the sheen fades in over about 0.4 s and dims slowly when let go). No buzz with
   reduced motion or on touch. The page is a store-like list: per app its icon (the store's
   rounded square, a crisp vector glyph or the app's own launcher icon), its name (Geist 500) and
