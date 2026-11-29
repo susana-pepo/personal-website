@@ -524,8 +524,8 @@ export const content: SiteContent = {
         icon: 'sleep',
         iconSrc: '/media/apps/sleep/icon.svg',
         screens: [
-          { src: '/media/apps/sleep/01-home.webp', alt: 'Three Sleep Score widgets on a home screen: a cat and a fox curled up inside the score ring, and a small panda one, all showing 82.', width: 1080, height: 2232 },
-          { src: '/media/apps/sleep/02-night.webp', alt: 'Last night’s page: a score of 82 with a sleeping cat in the ring, then the night’s stages on a timeline and the time spent in each.', width: 1080, height: 2232 },
+          { src: '/media/apps/sleep/01-night.webp', alt: 'Last night’s page: a score of 82 with a sleeping cat in the ring, then the night’s stages on a timeline and the time spent in each.', width: 1080, height: 2232 },
+          { src: '/media/apps/sleep/02-home.webp', alt: 'Four Sleep Score widgets on a home screen, one for each sleeper: a cat, a fox, a panda and an Aussie, curled up inside the score ring.', width: 1080, height: 2232 },
           { src: '/media/apps/sleep/03-insights.webp', alt: 'The week in Insights: average sleep, a map of each night’s stages from bedtime to waking, and four plain highlights.', width: 1080, height: 2232 },
           { src: '/media/apps/sleep/04-widget.webp', alt: 'Styling a widget: a live preview of the cat face, with a choice of sleeper (cat, fox, panda, Aussie) and fur.', width: 1080, height: 2232, video: { mp4: '/media/apps/sleep/04-widget.mp4', webm: '/media/apps/sleep/04-widget.webm' } },
         ],
