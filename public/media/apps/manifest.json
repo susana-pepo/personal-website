@@ -16,14 +16,6 @@
           "master": "/media/apps/sleep/01-night.png"
         },
         {
-          "src": "/media/apps/sleep/02-home.webp",
-          "alt": "Four Sleep Score widgets on a home screen, one for each sleeper: a cat, a fox, a panda and an Aussie, curled up inside the score ring.",
-          "width": 1080,
-          "height": 2232,
-          "shape": "tall",
-          "master": "/media/apps/sleep/02-home.png"
-        },
-        {
           "src": "/media/apps/sleep/03-insights.webp",
           "alt": "The week in Insights: average sleep, a map of each night's stages from bedtime to waking, and four plain highlights.",
           "width": 1080,
@@ -51,14 +43,6 @@
       "title": "Cycle tracker",
       "iconSrc": "/media/apps/cycle/icon.svg",
       "screens": [
-        {
-          "src": "/media/apps/cycle/01-home.webp",
-          "alt": "Two Cycle widgets on a home screen: twelve days to the next period beside this month, and a petal dial counting down.",
-          "width": 1080,
-          "height": 2232,
-          "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/cycle/01-home.png"
-        },
         {
           "src": "/media/apps/cycle/02-today.webp",
           "alt": "Today's page: a dial of petals around the twelve days left, the luteal phase, and one sourced tip for the day.",
@@ -157,14 +141,6 @@
           "height": 2232,
           "shape": "tall",
           "master": "portfolio-website-assets/apps-masters/almanac/04-month.png"
-        },
-        {
-          "src": "/media/apps/almanac/05-home.webp",
-          "alt": "The moon widget on a home screen: tonight's phase and one thing to do by it.",
-          "width": 1080,
-          "height": 2232,
-          "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/almanac/05-home.png"
         }
       ]
     },
@@ -233,14 +209,6 @@
       "title": "Habit tracker",
       "iconSrc": "/media/apps/habits/icon.svg",
       "screens": [
-        {
-          "src": "/media/apps/habits/01-home.webp",
-          "alt": "Four habit widgets on a home screen, one month each, where runs of done days join into coloured capsules.",
-          "width": 1080,
-          "height": 2232,
-          "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/habits/01-home.png"
-        },
         {
           "src": "/media/apps/habits/02-month.webp",
           "alt": "A habit's page: November as a grid, done days joined into capsules and today ringed in white.",

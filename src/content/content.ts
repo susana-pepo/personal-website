@@ -525,7 +525,6 @@ export const content: SiteContent = {
         iconSrc: '/media/apps/sleep/icon.svg',
         screens: [
           { src: '/media/apps/sleep/01-night.webp', alt: 'Last night’s page: a score of 82 with a sleeping cat in the ring, then the night’s stages on a timeline and the time spent in each.', width: 1080, height: 2232 },
-          { src: '/media/apps/sleep/02-home.webp', alt: 'Four Sleep Score widgets on a home screen, one for each sleeper: a cat, a fox, a panda and an Aussie, curled up inside the score ring.', width: 1080, height: 2232 },
           { src: '/media/apps/sleep/03-insights.webp', alt: 'The week in Insights: average sleep, a map of each night’s stages from bedtime to waking, and four plain highlights.', width: 1080, height: 2232 },
           { src: '/media/apps/sleep/04-widget.webp', alt: 'Styling a widget: a live preview of the cat face, with a choice of sleeper (cat, fox, panda, Aussie) and fur.', width: 1080, height: 2232, video: { mp4: '/media/apps/sleep/04-widget.mp4', webm: '/media/apps/sleep/04-widget.webm' } },
         ],
@@ -540,7 +539,6 @@ export const content: SiteContent = {
         icon: 'cycle',
         iconSrc: '/media/apps/cycle/icon.svg',
         screens: [
-          { src: '/media/apps/cycle/01-home.webp', alt: 'Two Cycle widgets on a home screen: twelve days to the next period beside this month, and a petal dial counting down.', width: 1080, height: 2232 },
           { src: '/media/apps/cycle/02-today.webp', alt: 'Today’s page: a dial of petals around the twelve days left, the luteal phase, and one sourced tip for the day.', width: 1080, height: 2232 },
           { src: '/media/apps/cycle/03-widgets.webp', alt: 'Every widget size side by side, from the wide month to the small dial, as they look on the phone.', width: 1080, height: 2232 },
           { src: '/media/apps/cycle/04-log-period.webp', alt: 'Logging a period: a calendar sheet asks when it started, with today picked.', width: 1080, height: 2232 },
@@ -575,7 +573,6 @@ export const content: SiteContent = {
           { src: '/media/apps/almanac/02-library.webp', alt: 'The library’s doors, each opened by an old botanical plate: home, protection, gratitude, cleansing, clarity, rest.', width: 1080, height: 2232 },
           { src: '/media/apps/almanac/03-herb.webp', alt: 'An entry for chamomile with its plate, a ’Take care’ box citing its sources, and its historical and modern associations.', width: 1080, height: 2232 },
           { src: '/media/apps/almanac/04-month.webp', alt: 'November as an almanac month: the moon’s phase under each day and the feast days listed below.', width: 1080, height: 2232 },
-          { src: '/media/apps/almanac/05-home.webp', alt: 'The moon widget on a home screen: tonight’s phase and one thing to do by it.', width: 1080, height: 2232 },
         ],
       },
       {
@@ -606,7 +603,6 @@ export const content: SiteContent = {
         icon: 'habits',
         iconSrc: '/media/apps/habits/icon.svg',
         screens: [
-          { src: '/media/apps/habits/01-home.webp', alt: 'Four habit widgets on a home screen, one month each, where runs of done days join into coloured capsules.', width: 1080, height: 2232 },
           { src: '/media/apps/habits/02-month.webp', alt: 'A habit’s page: November as a grid, done days joined into capsules and today ringed in white.', width: 1080, height: 2232 },
           { src: '/media/apps/habits/03-insights.webp', alt: 'Insights for walking: about five times a week, mostly on weekends, usually in the evening.', width: 1080, height: 2232 },
           { src: '/media/apps/habits/04-widget-style.webp', alt: 'Styling a widget: a live preview on a paper background, with choices of habit, background, opacity and corners.', width: 1080, height: 2232 },
