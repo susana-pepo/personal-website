@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-29",
-  "note": "Demo data only; see docs/design-explorations/apps/captures.html. PNG masters live in portfolio-website-assets/apps-masters (not in Git, not shipped).",
+  "note": "Demo data only; see docs/design-explorations/apps/captures.html",
   "apps": [
     {
       "id": "sleep",
@@ -8,20 +8,20 @@
       "iconSrc": "/media/apps/sleep/icon.svg",
       "screens": [
         {
-          "src": "/media/apps/sleep/01-home.webp",
-          "alt": "Three Sleep Score widgets on a home screen: a cat and a fox curled up inside the score ring, and a small panda one, all showing 82.",
-          "width": 1080,
-          "height": 2232,
-          "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/sleep/01-home.png"
-        },
-        {
-          "src": "/media/apps/sleep/02-night.webp",
+          "src": "/media/apps/sleep/01-night.webp",
           "alt": "Last night's page: a score of 82 with a sleeping cat in the ring, then the night's stages on a timeline and the time spent in each.",
           "width": 1080,
           "height": 2232,
           "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/sleep/02-night.png"
+          "master": "/media/apps/sleep/01-night.png"
+        },
+        {
+          "src": "/media/apps/sleep/02-home.webp",
+          "alt": "Four Sleep Score widgets on a home screen, one for each sleeper: a cat, a fox, a panda and an Aussie, curled up inside the score ring.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "/media/apps/sleep/02-home.png"
         },
         {
           "src": "/media/apps/sleep/03-insights.webp",
@@ -29,7 +29,7 @@
           "width": 1080,
           "height": 2232,
           "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/sleep/03-insights.png"
+          "master": "/media/apps/sleep/03-insights.png"
         },
         {
           "src": "/media/apps/sleep/04-widget.webp",
@@ -37,7 +37,7 @@
           "width": 1080,
           "height": 2232,
           "shape": "tall",
-          "master": "portfolio-website-assets/apps-masters/sleep/04-widget.png",
+          "master": "/media/apps/sleep/04-widget.png",
           "video": {
             "mp4": "/media/apps/sleep/04-widget.mp4",
             "webm": "/media/apps/sleep/04-widget.webm"

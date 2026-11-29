@@ -84,7 +84,7 @@ interface WorkDesktopProps {
 }
 
 /**
- * Things I've built, on the tablet's screen. At rest the screen holds the
+ * Selected work, on the tablet's screen. At rest the screen holds the
  * projects as rows, one under another: a big drawing with the name (and, on a
  * wide tablet, its one line) beside it, or on a phone the drawing with the name
  * beneath. The screen keeps its shape and the rows scroll inside it. Choosing

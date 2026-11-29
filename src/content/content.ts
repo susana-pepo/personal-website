@@ -26,9 +26,9 @@ export const content: SiteContent = {
     work: {
       id: 'work',
       navLabel: 'Work',
-      title: 'Things I’ve built',
+      title: 'Selected work',
       summary: 'Where music, learning and rights meet product.',
-      roomLabel: 'Things I’ve built',
+      roomLabel: 'Selected work',
       objectName: 'the laptop',
     },
     apps: {
@@ -84,7 +84,7 @@ export const content: SiteContent = {
 
   work: {
     intro:
-      'A few things I’ve built out of curiosity or to solve a problem.',
+      'Some of the projects I’ve worked on in product, from song catalogues to licensing tools.',
     // Set aside for now: the map of the areas of focus, each filling one quadrant
     // (see `place` below). Not shown.
     map: {
@@ -130,10 +130,10 @@ export const content: SiteContent = {
         topics: ['Music pedagogy', 'Notation systems', 'Content design', 'Interactive technology'],
       },
     ],
-    // Things I've built: files on the laptop's desktop, each drawn as a small object
+    // Selected work: files on the laptop's desktop, each drawn as a small object
     // (thumb). `area` is kept for reference but no longer shown. Only link things that are live and public.
     projects: {
-      label: 'Things I’ve built',
+      label: 'Selected work',
       items: [
         {
           id: 'beginner-journey',
