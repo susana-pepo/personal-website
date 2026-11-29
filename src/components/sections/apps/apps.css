@@ -411,30 +411,48 @@
   }
 }
 
-/* ── Between the list and a page: the page rises in, the list fades back ── */
-.apps[data-moved] .app-page {
-  animation: apps-in var(--dur-panel) var(--ease-out) both;
+/*
+ * ── Between the grid and a page (AppsSection): the icon travels, the rest makes way ──
+ * The grid and the page share one cell of the stage, and while one gives way to the other the one
+ * leaving is lifted out of the flow, so nothing below jumps. The tile whose icon is travelling hides its own copy.
+ * Only transform and opacity move (Web Animations); the timings and curves are Work's (MOVE).
+ */
+.apps__stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
 }
 
-.apps[data-moved][data-view='list'] > * {
-  animation: apps-fade var(--dur-soft) var(--ease-out) both;
+.apps__home {
+  display: grid;
+  gap: var(--rhythm-group);
+  min-width: 0;
+  transform-origin: 50% 0;
 }
 
-@keyframes apps-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+.apps__home[hidden] {
+  display: none;
 }
 
-@keyframes apps-fade {
-  from {
-    opacity: 0;
-  }
+/* Whichever view is leaving steps out of the flow, held at the top where it was, so the sheet
+   always takes the height of the one arriving: the page's on the way in, the grid's on the way
+   back (so the grid's scroll can be put back exactly where it was). */
+.apps[data-phase='opening'] .apps__home,
+.apps[data-phase='closing'] .apps__page {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .apps[data-moved] .app-page {
-    animation-name: apps-fade;
-  }
+.apps__page {
+  min-width: 0;
+}
+
+.apps__tile[data-source] .app-icon {
+  opacity: 0;
+}
+
+/* The page's icon is the one that travels, from its top-left corner (see placeOver). */
+.app-page__head .app-icon {
+  transform-origin: 0 0;
 }
