@@ -31,6 +31,14 @@ export const content: SiteContent = {
       roomLabel: 'Things I’ve built',
       objectName: 'the laptop',
     },
+    apps: {
+      id: 'apps',
+      navLabel: 'My apps',
+      title: 'My apps',
+      summary: 'Small apps I made for my own days.',
+      roomLabel: 'Apps I’ve built',
+      objectName: 'the phone on the desk',
+    },
     about: {
       id: 'about',
       navLabel: 'About',
@@ -497,6 +505,116 @@ export const content: SiteContent = {
     pendingNote: 'Direct contact details will be added here very soon.',
   },
 
+  // My apps (the phone on the desk). All copy here is a draft from the apps' notes, waiting for
+  // Susana's words. Screens come from public/media/apps/<id>/ (demo data only; see
+  // docs/design-explorations/apps/captures.html and public/media/apps/manifest.json); an app with none
+  // shows no slider. Apartment studio has no app icon of its own, so it keeps the drawn plan glyph.
+  apps: {
+    intro: 'Small apps I made to fix things in my own days.',
+    label: 'My apps',
+    backLabel: 'My apps',
+    items: [
+      {
+        id: 'sleep',
+        title: 'Sleep Score',
+        tagline: 'How last night went, at a glance',
+        problem: 'My phone tracks my sleep, but its health app has no widget that tells me how the night went.',
+        did: 'So I built one. It reads my sleep through Health Connect, scores each night from duration, regularity, wake-ups and stages, and shows a sleeping cat whose face gives the answer.',
+        facts: 'Android widget · Kotlin, Compose, Glance · On my phone',
+        icon: 'sleep',
+        iconSrc: '/media/apps/sleep/icon.svg',
+        screens: [
+          { src: '/media/apps/sleep/01-home.webp', alt: 'Three Sleep Score widgets on a home screen: a cat and a fox curled up inside the score ring, and a small panda one, all showing 82.', width: 1080, height: 2232 },
+          { src: '/media/apps/sleep/02-night.webp', alt: 'Last night’s page: a score of 82 with a sleeping cat in the ring, then the night’s stages on a timeline and the time spent in each.', width: 1080, height: 2232 },
+          { src: '/media/apps/sleep/03-insights.webp', alt: 'The week in Insights: average sleep, a map of each night’s stages from bedtime to waking, and four plain highlights.', width: 1080, height: 2232 },
+          { src: '/media/apps/sleep/04-widget.webp', alt: 'Styling a widget: a live preview of the cat face, with a choice of sleeper (cat, fox, panda, Aussie) and fur.', width: 1080, height: 2232, video: { mp4: '/media/apps/sleep/04-widget.mp4', webm: '/media/apps/sleep/04-widget.webm' } },
+        ],
+      },
+      {
+        id: 'cycle',
+        title: 'Cycle tracker',
+        tagline: 'My cycle, right on the home screen',
+        problem: 'My period app keeps the data, but I wanted to see where I am in my cycle without opening it.',
+        did: 'An app and widget that read my periods through Health Connect. I tested every face at my phone’s real widget sizes, so each mark is big enough to see.',
+        facts: 'Android widget · Kotlin, Compose, Glance · On my phone',
+        icon: 'cycle',
+        iconSrc: '/media/apps/cycle/icon.svg',
+        screens: [
+          { src: '/media/apps/cycle/01-home.webp', alt: 'Two Cycle widgets on a home screen: twelve days to the next period beside this month, and a petal dial counting down.', width: 1080, height: 2232 },
+          { src: '/media/apps/cycle/02-today.webp', alt: 'Today’s page: a dial of petals around the twelve days left, the luteal phase, and one sourced tip for the day.', width: 1080, height: 2232 },
+          { src: '/media/apps/cycle/03-widgets.webp', alt: 'Every widget size side by side, from the wide month to the small dial, as they look on the phone.', width: 1080, height: 2232 },
+          { src: '/media/apps/cycle/04-log-period.webp', alt: 'Logging a period: a calendar sheet asks when it started, with today picked.', width: 1080, height: 2232 },
+        ],
+      },
+      {
+        id: 'wardrobe',
+        title: 'Wardrobe',
+        tagline: 'What to wear today, from what I own',
+        problem: 'Every morning I chose what to wear from everything I own, with one eye on the weather.',
+        did: 'An app that knows each piece as a photo cut-out and suggests an outfit for today or the week, from the forecast and sourced styling advice. Rain brings the umbrella.',
+        facts: 'Android widget · Kotlin, Room, Open-Meteo · In testing',
+        icon: 'wardrobe',
+        iconSrc: '/media/apps/wardrobe/icon.svg',
+        screens: [
+          { src: '/media/apps/wardrobe/01-today.webp', alt: 'Today’s suggested outfit for a cold day, laid out flat: a grey coat, navy jumper, jeans, ankle boots, a rust scarf and a tan bag.', width: 1080, height: 2232, video: { mp4: '/media/apps/wardrobe/01-today.mp4', webm: '/media/apps/wardrobe/01-today.webm' } },
+          { src: '/media/apps/wardrobe/02-week.webp', alt: 'The week ahead, one planned outfit per day with each day’s low and high temperature.', width: 1080, height: 2232 },
+          { src: '/media/apps/wardrobe/03-pieces.webp', alt: 'The wardrobe itself: every piece as a cut-out on a dark shelf, sorted by kind.', width: 1080, height: 2232 },
+        ],
+      },
+      {
+        id: 'almanac',
+        title: 'Sideryus',
+        tagline: 'Rituals and tips, each with its source',
+        problem: 'Rituals and tips online are scattered, repeated, and rarely say where they come from.',
+        did: 'A sourced almanac. Every entry is tagged by tradition and has a small book that opens its source; today’s page shows the moon, feast days and the Wheel of the Year.',
+        facts: 'Android widget · Kotlin, Compose, Glance · On my phone',
+        icon: 'almanac',
+        iconSrc: '/media/apps/almanac/icon.svg',
+        screens: [
+          { src: '/media/apps/almanac/01-today.webp', alt: 'Today’s page under a drawn night sky: an engraved waning gibbous moon, then a short reading on the waning moon and the day’s lore.', width: 1080, height: 2232 },
+          { src: '/media/apps/almanac/02-library.webp', alt: 'The library’s doors, each opened by an old botanical plate: home, protection, gratitude, cleansing, clarity, rest.', width: 1080, height: 2232 },
+          { src: '/media/apps/almanac/03-herb.webp', alt: 'An entry for chamomile with its plate, a ’Take care’ box citing its sources, and its historical and modern associations.', width: 1080, height: 2232 },
+          { src: '/media/apps/almanac/04-month.webp', alt: 'November as an almanac month: the moon’s phase under each day and the feast days listed below.', width: 1080, height: 2232 },
+          { src: '/media/apps/almanac/05-home.webp', alt: 'The moon widget on a home screen: tonight’s phase and one thing to do by it.', width: 1080, height: 2232 },
+        ],
+      },
+      {
+        id: 'plan',
+        title: 'Apartment studio',
+        tagline: 'A new home, planned at true scale',
+        problem: 'Furnishing a new home from flat drawings, I couldn’t tell what would really fit.',
+        did: 'A planner built on openPlan3D: to-scale 2D and 3D plans from the official drawings, real-size furniture with clearance checks, and a shopping list with costs.',
+        facts: 'Web · React, Three.js, Cloudflare · Private',
+        icon: 'plan',
+        screens: [
+          { src: '/media/apps/plan/01-floor-plan.webp', alt: 'The furnished two-bedroom floor plan, drawn to scale, with a 1 m scale bar and the rooms labelled.', width: 1600, height: 1000 },
+          { src: '/media/apps/plan/02-3d-above.webp', alt: 'The same apartment in 3D, seen from above with the walls cut away: living room, dining table, kitchen island and main bedroom in daylight.', width: 1600, height: 1000 },
+          { src: '/media/apps/plan/03-eye-level.webp', alt: 'An eye-level view of the living and dining room by day, with the sofa, armchair, rug and pendant lamp.', width: 1600, height: 1000 },
+          { src: '/media/apps/plan/04-walk.webp', alt: 'A slow eye-level drift through the living room in evening light, past the sofa, the fireplace and the windows.', width: 1600, height: 1000, video: { mp4: '/media/apps/plan/04-walk.mp4', webm: '/media/apps/plan/04-walk.webm' } },
+          { src: '/media/apps/plan/05-costs.webp', alt: 'The costs panel beside the 3D view: each piece by category with its photo and price, and the total at the top.', width: 1600, height: 1000 },
+          { src: '/media/apps/plan/06-night.webp', alt: 'The living room at night, lit by its lamps and an electric fireplace, with Night picked as the light.', width: 1600, height: 1000 },
+        ],
+        link: { label: 'Ask me for access', href: '#contact' },
+      },
+      {
+        id: 'habits',
+        title: 'Habit tracker',
+        tagline: 'A calm week of habits, no streaks',
+        problem: 'Habit apps push streaks and numbers. I wanted a calm look at my week.',
+        did: 'A tracker built around its widgets. No counts and no streaks: the week at a glance, with today as a solid disc that rings once it’s done.',
+        facts: 'Android widget · Kotlin, Compose, Glance · On my phone',
+        icon: 'habits',
+        iconSrc: '/media/apps/habits/icon.svg',
+        screens: [
+          { src: '/media/apps/habits/01-home.webp', alt: 'Four habit widgets on a home screen, one month each, where runs of done days join into coloured capsules.', width: 1080, height: 2232 },
+          { src: '/media/apps/habits/02-month.webp', alt: 'A habit’s page: November as a grid, done days joined into capsules and today ringed in white.', width: 1080, height: 2232 },
+          { src: '/media/apps/habits/03-insights.webp', alt: 'Insights for walking: about five times a week, mostly on weekends, usually in the evening.', width: 1080, height: 2232 },
+          { src: '/media/apps/habits/04-widget-style.webp', alt: 'Styling a widget: a live preview on a paper background, with choices of habit, background, opacity and corners.', width: 1080, height: 2232 },
+        ],
+      },
+    ],
+  },
+
   objectTooltips: {
     vinyl: 'What I’m listening to',
     books: 'My booklist',
@@ -504,6 +622,7 @@ export const content: SiteContent = {
     deskbooks: 'My experience',
     woman: 'Hey there, I’m Susana',
     coffee: 'Let’s chat',
+    phone: 'Apps I’ve built',
   },
 
   susana: {
@@ -517,6 +636,8 @@ export const content: SiteContent = {
       { about: 'cat', text: 'Meet Pola. She loves a little attention.' },
       { about: 'lamp', text: 'Too dark in here? Feel free to turn on the lamp.' },
       { about: 'piano', text: 'There’s a little piano on the shelf. Wanna jam a little?' },
+      // Draft, waiting for Susana's own words.
+      { about: 'phone', text: 'Peek at my phone for the little apps I’ve built.' },
     ],
   },
 

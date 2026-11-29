@@ -331,6 +331,21 @@ bold or an italic.
   The folded desk takes no space; blocks are `--rhythm-group` apart (2rem on desktop, where the
   page fits the sheet without scrolling). Only the sleeve pointed at is
   named, and on the podcast shelf its kind is not repeated ("Podcast" is never shown as a label).
+- **My apps: a store, a little.** Opened by the phone lying on the desk in front of the cat
+  (tooltip "Apps I've built"). The phone is Susana's own painting (`scripts/build-phone.py`):
+  its screen sleeps at rest; pointed at, it gives a short double buzz like a haptic tap and its
+  screen wakes (the sheen fades in over about 0.4 s and dims slowly when let go). No buzz with
+  reduced motion or on touch. The page is a store-like list: per app its icon (the store's
+  rounded square, a crisp vector glyph or the app's own launcher icon), its name (Geist 500) and
+  its problem in one sentence; no platform labels, ratings, counts or Get buttons. Choosing a row
+  puts the app's page in the list's place: "‹ My apps" top left (Escape does the same before
+  closing the panel; focus returns to the row), the icon with the name and one quiet line of
+  facts (platform · built with · where it lives), the screens, then two paragraphs with no
+  headings: the problem in full ink, what I did in reading ink. The screens slide sideways with
+  the next one peeking, snap to each, 44px chevrons for a mouse only, arrow keys on one stop, no
+  captions (each screen has alt text); a clip plays muted while in view, never with reduced
+  motion. The slider keeps its own sideways gestures (`data-own-swipe`), so a swipe on it never
+  turns the panel's section. Each app's colours live only in its icon and screens.
 - **Things I've built (Work): her tablet.** A tablet in landscape, drawn front-on in CSS (no
   photo): a thin matte champagne aluminium edge with a highlight on its right side (the lamp is
   upper right), an even ink bezel with a camera dot on the long top edge, resting in a small walnut

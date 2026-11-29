@@ -4,7 +4,7 @@ import { HOTSPOTS, boundsOf } from '../scene/hotspots'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, CAT_MEDIA, OVERLAYS, coverFit } from '../scene/layout'
 
 describe('scene layout', () => {
-  it('stacks the layers back to front: plant, shelf books, the piano on the top shelf, record player, lamp, vase, desk books, laptop, woman, cat, coffee (the mug stands in front of the cat)', () => {
+  it('stacks the layers back to front: plant, shelf books, the piano on the top shelf, record player, lamp, vase, desk books, laptop, woman, cat, coffee (the mug stands in front of the cat), the phone (on the desk, in front of the cat)', () => {
     expect(OVERLAYS.map((o) => [o.id, o.z])).toEqual([
       ['plant', 3],
       ['books', 4],
@@ -17,11 +17,12 @@ describe('scene layout', () => {
       ['woman', 8],
       ['cat', 8],
       ['coffee', 9],
+      ['phone', 9],
     ])
   })
 
   it('gives a halo only to the interactive section objects', () => {
-    expect(OVERLAYS.filter((o) => o.halo).map((o) => o.id)).toEqual(['books', 'vinyl', 'deskbooks', 'laptop', 'coffee'])
+    expect(OVERLAYS.filter((o) => o.halo).map((o) => o.id)).toEqual(['books', 'vinyl', 'deskbooks', 'laptop', 'coffee', 'phone'])
   })
 
   it('gives every content object the same halo glow, at rest and on hover', () => {

@@ -270,6 +270,70 @@
 }
 
 /*
+ * The phone on the desk (it opens My apps). Its screen sleeps: the sheen is the screen awake
+ * (scripts/build-phone.py), hidden at rest and laid over it plainly, not blended. Pointed at, the
+ * phone answers like a phone: a short double buzz, as a haptic tap feels, and its screen wakes
+ * and lights up; let go, the screen dims slowly, as a phone's does. The buzz is a tiny turn and
+ * shift about its middle, on the art and the screen together (the halo stays still: it is light,
+ * not the phone). Only transform and opacity move. No buzz with reduced motion or on touch.
+ */
+.scene-object--phone .scene-object__sheen {
+  opacity: 0;
+  mix-blend-mode: normal;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.scene-object--phone[data-highlighted] .scene-object__sheen {
+  opacity: 1;
+  transition: opacity 380ms var(--ease-out) 70ms;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .scene-object--phone[data-highlighted] .scene-object__art,
+  .scene-object--phone[data-highlighted] .scene-object__sheen {
+    transform-origin: 50% 55%;
+    animation: phone-buzz 620ms var(--ease-sine) both;
+  }
+}
+
+@keyframes phone-buzz {
+  0% {
+    transform: none;
+  }
+  7% {
+    transform: translateX(0.5px) rotate(0.9deg);
+  }
+  14% {
+    transform: translateX(-0.5px) rotate(-0.9deg);
+  }
+  21% {
+    transform: translateX(0.4px) rotate(0.7deg);
+  }
+  28% {
+    transform: translateX(-0.3px) rotate(-0.5deg);
+  }
+  36% {
+    transform: none;
+  }
+  52% {
+    transform: none;
+  }
+  59% {
+    transform: translateX(0.4px) rotate(0.6deg);
+  }
+  66% {
+    transform: translateX(-0.4px) rotate(-0.6deg);
+  }
+  74% {
+    transform: translateX(0.2px) rotate(0.3deg);
+  }
+  84%,
+  100% {
+    transform: none;
+  }
+}
+
+/*
  * A breath: now and then one section object's amber halo swells softly, most of the way to its
  * hover glow, and settles again, and the object lifts by a hair (far less than on hover): a
  * sign it opens something. One object at a time, taking turns with the glimmers' hints on the

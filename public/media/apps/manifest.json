@@ -1,0 +1,271 @@
+{
+  "generated": "2026-11-29",
+  "note": "Demo data only; see docs/design-explorations/apps/captures.html. PNG masters live in portfolio-website-assets/apps-masters (not in Git, not shipped).",
+  "apps": [
+    {
+      "id": "sleep",
+      "title": "Sleep Score",
+      "iconSrc": "/media/apps/sleep/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/sleep/01-home.webp",
+          "alt": "Three Sleep Score widgets on a home screen: a cat and a fox curled up inside the score ring, and a small panda one, all showing 82.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/sleep/01-home.png"
+        },
+        {
+          "src": "/media/apps/sleep/02-night.webp",
+          "alt": "Last night's page: a score of 82 with a sleeping cat in the ring, then the night's stages on a timeline and the time spent in each.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/sleep/02-night.png"
+        },
+        {
+          "src": "/media/apps/sleep/03-insights.webp",
+          "alt": "The week in Insights: average sleep, a map of each night's stages from bedtime to waking, and four plain highlights.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/sleep/03-insights.png"
+        },
+        {
+          "src": "/media/apps/sleep/04-widget.webp",
+          "alt": "Styling a widget: a live preview of the cat face, with a choice of sleeper (cat, fox, panda, Aussie) and fur.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/sleep/04-widget.png",
+          "video": {
+            "mp4": "/media/apps/sleep/04-widget.mp4",
+            "webm": "/media/apps/sleep/04-widget.webm"
+          },
+          "poster": "/media/apps/sleep/04-widget.webp"
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "title": "Cycle tracker",
+      "iconSrc": "/media/apps/cycle/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/cycle/01-home.webp",
+          "alt": "Two Cycle widgets on a home screen: twelve days to the next period beside this month, and a petal dial counting down.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/cycle/01-home.png"
+        },
+        {
+          "src": "/media/apps/cycle/02-today.webp",
+          "alt": "Today's page: a dial of petals around the twelve days left, the luteal phase, and one sourced tip for the day.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/cycle/02-today.png"
+        },
+        {
+          "src": "/media/apps/cycle/03-widgets.webp",
+          "alt": "Every widget size side by side, from the wide month to the small dial, as they look on the phone.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/cycle/03-widgets.png"
+        },
+        {
+          "src": "/media/apps/cycle/04-log-period.webp",
+          "alt": "Logging a period: a calendar sheet asks when it started, with today picked.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/cycle/04-log-period.png"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "title": "Wardrobe",
+      "iconSrc": "/media/apps/wardrobe/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/wardrobe/01-today.webp",
+          "alt": "Today's suggested outfit for a cold day, laid out flat: a grey coat, navy jumper, jeans, ankle boots, a rust scarf and a tan bag.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/wardrobe/01-today.png",
+          "video": {
+            "mp4": "/media/apps/wardrobe/01-today.mp4",
+            "webm": "/media/apps/wardrobe/01-today.webm"
+          },
+          "poster": "/media/apps/wardrobe/01-today.webp"
+        },
+        {
+          "src": "/media/apps/wardrobe/02-week.webp",
+          "alt": "The week ahead, one planned outfit per day with each day's low and high temperature.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/wardrobe/02-week.png"
+        },
+        {
+          "src": "/media/apps/wardrobe/03-pieces.webp",
+          "alt": "The wardrobe itself: every piece as a cut-out on a dark shelf, sorted by kind.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/wardrobe/03-pieces.png"
+        }
+      ]
+    },
+    {
+      "id": "almanac",
+      "title": "Sideryus",
+      "iconSrc": "/media/apps/almanac/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/almanac/01-today.webp",
+          "alt": "Today's page under a drawn night sky: an engraved waning gibbous moon, then a short reading on the waning moon and the day's lore.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/almanac/01-today.png"
+        },
+        {
+          "src": "/media/apps/almanac/02-library.webp",
+          "alt": "The library's doors, each opened by an old botanical plate: home, protection, gratitude, cleansing, clarity, rest.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/almanac/02-library.png"
+        },
+        {
+          "src": "/media/apps/almanac/03-herb.webp",
+          "alt": "An entry for chamomile with its plate, a 'Take care' box citing its sources, and its historical and modern associations.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/almanac/03-herb.png"
+        },
+        {
+          "src": "/media/apps/almanac/04-month.webp",
+          "alt": "November as an almanac month: the moon's phase under each day and the feast days listed below.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/almanac/04-month.png"
+        },
+        {
+          "src": "/media/apps/almanac/05-home.webp",
+          "alt": "The moon widget on a home screen: tonight's phase and one thing to do by it.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/almanac/05-home.png"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Apartment studio",
+      "iconSrc": "/media/apps/plan/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/plan/01-floor-plan.webp",
+          "alt": "The furnished two-bedroom floor plan, drawn to scale, with a 1 m scale bar and the rooms labelled.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/01-floor-plan.png"
+        },
+        {
+          "src": "/media/apps/plan/02-3d-above.webp",
+          "alt": "The same apartment in 3D, seen from above with the walls cut away: living room, dining table, kitchen island and main bedroom in daylight.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/02-3d-above.png"
+        },
+        {
+          "src": "/media/apps/plan/03-eye-level.webp",
+          "alt": "An eye-level view of the living and dining room by day, with the sofa, armchair, rug and pendant lamp.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/03-eye-level.png"
+        },
+        {
+          "src": "/media/apps/plan/04-walk.webp",
+          "alt": "A slow eye-level drift through the living room in evening light, past the sofa, the fireplace and the windows.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/04-walk.png",
+          "video": {
+            "mp4": "/media/apps/plan/04-walk.mp4",
+            "webm": "/media/apps/plan/04-walk.webm"
+          },
+          "poster": "/media/apps/plan/04-walk.webp"
+        },
+        {
+          "src": "/media/apps/plan/05-costs.webp",
+          "alt": "The costs panel beside the 3D view: each piece by category with its photo and price, and the total at the top.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/05-costs.png"
+        },
+        {
+          "src": "/media/apps/plan/06-night.webp",
+          "alt": "The living room at night, lit by its lamps and an electric fireplace, with Night picked as the light.",
+          "width": 1600,
+          "height": 1000,
+          "shape": "wide",
+          "master": "portfolio-website-assets/apps-masters/plan/06-night.png"
+        }
+      ]
+    },
+    {
+      "id": "habits",
+      "title": "Habit tracker",
+      "iconSrc": "/media/apps/habits/icon.svg",
+      "screens": [
+        {
+          "src": "/media/apps/habits/01-home.webp",
+          "alt": "Four habit widgets on a home screen, one month each, where runs of done days join into coloured capsules.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/habits/01-home.png"
+        },
+        {
+          "src": "/media/apps/habits/02-month.webp",
+          "alt": "A habit's page: November as a grid, done days joined into capsules and today ringed in white.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/habits/02-month.png"
+        },
+        {
+          "src": "/media/apps/habits/03-insights.webp",
+          "alt": "Insights for walking: about five times a week, mostly on weekends, usually in the evening.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/habits/03-insights.png"
+        },
+        {
+          "src": "/media/apps/habits/04-widget-style.webp",
+          "alt": "Styling a widget: a live preview on a paper background, with choices of habit, background, opacity and corners.",
+          "width": 1080,
+          "height": 2232,
+          "shape": "tall",
+          "master": "portfolio-website-assets/apps-masters/habits/04-widget-style.png"
+        }
+      ]
+    }
+  ]
+}

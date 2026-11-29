@@ -16,6 +16,7 @@ object and a larger tap area, and once a panel is open its tab row moves between
 | Books on the shelf | "My booklist" | Bookshelf | `/#bookshelf` |
 | Record player | "What I'm listening to" | Music | `/#music` |
 | Coffee mug | "Let's chat" | Say hello (Contact) | `/#contact` |
+| Phone on the desk | "Apps I've built" | My apps | `/#apps` |
 | Desk lamp | "Switch the light" | Changes the lamp's light | |
 | Sleeping cat | "Pet the cat" | The cat stirs, then settles back to sleep | |
 
@@ -127,7 +128,8 @@ src/
     SiteFooter/                 the player beneath the room, and the first-visit cue
     SectionPanel/               the <dialog> panel
     sections/                   one lazily loaded component per section; books/ holds the book
-                                drawing shared by Bookshelf and Experience
+                                drawing shared by Bookshelf and Experience; apps/ holds My apps'
+                                icons, screenshot slider and app page
   hooks/                        URL section, media queries, room playback, Spotify feed
   lib/router.ts                 tiny hash router with tidy history
   styles/                       tokens (palette sampled from the artwork), fonts + base

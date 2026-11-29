@@ -1,0 +1,717 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps Section Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one long reading page on the site's own dark sleeve; each variant is a band holding
+   its mid-fi mockups (desktop panel + phone sheet), its spatial blueprint and its component map. */
+@font-face { font-family: 'Geist Serif'; src: url(../../../src/assets/fonts/geist/GeistSerif-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url(../../../src/assets/fonts/geist/Geist-Variable.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --sleeve: #110D0B; --raised: #1B1614; --on: #ECE9E4; --on-2: #BFBAB4; --on-3: #928B85;
+  --hair: rgba(236, 233, 228, .14); --hair-2: rgba(236, 233, 228, .26);
+  --spot: #E4673F; --spot-soft: #F79E75;
+  --g-top: oklch(0.245 0.011 60); --g-bottom: oklch(0.178 0.009 55);
+  --ink: oklch(0.93 0.012 80); --ink-2: oklch(0.89 0.012 75); --ink-3: oklch(0.8 0.014 70);
+  --ink-display: oklch(0.95 0.02 80); --raised-smoke: #392F2A;
+  --bp: oklch(0.78 0.04 230); --bp-faint: oklch(0.78 0.04 230 / .35);
+  --tag-new: oklch(0.78 0.12 45); --tag-changed: oklch(0.82 0.08 85); --tag-reused: oklch(0.72 0.02 70);
+  --display: 'Geist Serif', Georgia, serif;
+  --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; }
+body { background: var(--sleeve); color: var(--on); font-family: var(--sans); font-size: 16px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 56px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; color: var(--ink-display); }
+h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); letter-spacing: -0.025em; line-height: 1.05; }
+h2 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.1; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--on-2); }
+.faint { color: var(--on-3); font-size: .875rem; }
+a { color: var(--on); text-decoration-color: var(--spot); text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; border-radius: 4px; }
+
+.intro { display: grid; gap: 28px; max-width: 800px; }
+.intro .lede { font-size: 1.1875rem; color: var(--on); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 40px; margin-top: 8px; }
+.facts h3, .mapcol h3, .critics h3 { font-family: var(--sans); font-weight: 500; font-size: 1rem; color: var(--on); margin-bottom: 6px; }
+.facts ul, .pc ul, .critics ul { margin: 0; padding-left: 1.1em; color: var(--on-2); font-size: .9375rem; }
+.facts li + li, .pc li + li, .critics li + li { margin-top: 5px; }
+.stand { color: var(--spot-soft); }
+
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in oklab, var(--sleeve) 92%, transparent); margin-top: 48px; border-bottom: 1px solid var(--hair); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sleeve); }
+nav.jump ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; overflow-x: auto; white-space: nowrap; }
+nav.jump a { display: inline-flex; align-items: center; min-height: 48px; color: var(--on-2); text-decoration: none; font-size: .9375rem; position: relative; }
+nav.jump a:hover, nav.jump a.on { color: var(--on); }
+nav.jump a.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--spot-soft); border-radius: 2px; }
+
+section.band { padding-top: 80px; display: grid; gap: 32px; }
+.band-head { display: grid; gap: 12px; max-width: 780px; }
+.band-head .kicker { color: var(--spot-soft); font-size: .9375rem; }
+.band-head .idea { font-size: 1.125rem; color: var(--on); max-width: 62ch; }
+
+/* shared anatomy */
+.anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; }
+.anat > div { display: grid; gap: 6px; align-content: start; }
+.anat b { font-weight: 500; color: var(--on); }
+.anat p { color: var(--on-2); font-size: .9375rem; }
+.anat .no { color: var(--on-3); font-size: .875rem; }
+
+/* tree + tags */
+.tree { font-size: .9375rem; color: var(--on-2); }
+.tree ul { list-style: none; margin: 0; padding-left: 0; }
+.tree li { padding: 3px 0; }
+.tree code { font-family: var(--mono); font-size: .8125rem; color: var(--on); }
+.tree .note { color: var(--on-3); font-size: .8125rem; }
+.tag { display: inline-block; font-size: .75rem; padding: 0 7px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; border: 1px solid currentColor; line-height: 1.5; }
+.tag.new { color: var(--tag-new); } .tag.changed { color: var(--tag-changed); } .tag.reused { color: var(--tag-reused); }
+
+/* mock stage */
+.stage { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 40px; justify-content: start; align-items: start; }
+.stage > *, .mapcol > *, .pc > *, .bpgrid > * { min-width: 0; }
+@media (max-width: 980px) { .stage { grid-template-columns: minmax(0, 1fr); justify-items: center; } .stage > .mock { width: 100%; max-width: 560px; } .stage > .mock.ph { max-width: 340px; } }
+.mock-cap { display: flex; justify-content: space-between; gap: 12px; color: var(--on-3); font-size: .8125rem; margin-bottom: 10px; }
+.mock-cap b { color: var(--on-2); font-weight: 500; }
+.room-strip { border-radius: 18px; background: radial-gradient(60% 90% at 78% 30%, oklch(0.45 0.07 60 / .55), transparent 70%), linear-gradient(160deg, oklch(0.3 0.03 50), oklch(0.2 0.02 45)); padding: 14px; }
+.phone-strip { padding: 30px 6px 0; border-radius: 26px; }
+
+.mp { position: relative; border-radius: 18px; background: linear-gradient(165deg, var(--g-top), var(--g-bottom)); box-shadow: inset 0 1px 0 rgba(236,231,223,.10), inset 0 0 0 1px rgba(236,231,223,.07), 0 30px 60px -30px rgba(0,0,0,.8); color: var(--ink); overflow: hidden; }
+.mp-bar { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 24px; height: 46px; }
+.mp-tabs { display: flex; gap: 14px; flex: 1; min-width: 0; overflow: hidden; font-size: .8125rem; color: var(--ink-3); white-space: nowrap; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.mp-tabs span { position: relative; padding: 12px 0; }
+.mp-tabs span.cur { color: var(--ink); }
+.mp-tabs span.cur::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px; background: var(--spot-soft); }
+.mp-close { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(236,231,223,.08); font-size: .8125rem; color: var(--ink-2); flex: none; }
+.mp-scroll { height: 640px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(236,231,223,.18) transparent; }
+.ph .mp-scroll { height: 600px; }
+.mp-body { padding: 18px 34px 40px; display: grid; gap: 22px; align-content: start; }
+.ph .mp-body { padding: 14px 18px 32px; gap: 18px; }
+.ph .mp-bar { padding: 0 12px 0 18px; height: 42px; }
+.ph .mp-tabs { font-size: .75rem; gap: 11px; }
+.mp-title { font-family: var(--display); font-size: 1.85rem; letter-spacing: -0.025em; color: var(--ink-display); line-height: 1.1; }
+.ph .mp-title { font-size: 1.5rem; }
+.mp-lede { font-size: .9375rem; color: var(--ink); max-width: 36ch; line-height: 1.5; }
+
+/* app icon */
+.ai { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(236,231,223,.08), 0 6px 14px -8px rgba(0,0,0,.7); overflow: hidden; }
+.ai svg { display: block; width: 100%; height: 100%; }
+
+/* list (A) */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lrow { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 8px; border-radius: 12px; transition: background .2s var(--ease); }
+.lrow:hover { background: rgba(236,231,223,.04); }
+.lrow:focus-visible { outline: 2px solid var(--spot-soft); }
+.lrow .nm { display: block; font-weight: 500; font-size: 1rem; color: var(--ink); line-height: 1.3; }
+.lrow .sub { display: block; font-size: .875rem; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+.lrow .pl { display: block; font-size: .75rem; color: var(--ink-3); margin-top: 3px; }
+.lrow .chev { color: var(--ink-3); font-size: 1.1rem; }
+.list.refined { gap: 8px; } .list.refined .lrow { align-items: start; } .list.refined .ai { margin-top: 2px; } .list.refined .sub { max-width: 40ch; }
+
+
+/* app page */
+.back { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--ink-2); min-height: 44px; padding: 0 8px 0 2px; margin: -12px 0 -10px -2px; border-radius: 8px; justify-self: start; }
+.back:hover { color: var(--ink); }
+.back:focus-visible { outline: 2px solid var(--spot-soft); }
+.apage { display: grid; gap: 20px; animation: rise .32s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ahead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.ahead h4 { margin: 0; font-family: var(--sans); font-weight: 500; font-size: 1.1875rem; color: var(--ink); line-height: 1.25; }
+.ph .ahead h4 { font-size: 1.0625rem; }
+.ahead .sub { font-size: .875rem; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+.facts1 { font-size: .8125rem; color: var(--ink-3); line-height: 1.5; }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.strip > div { padding: 2px 10px; display: grid; gap: 2px; align-content: start; }
+.strip > div + div { box-shadow: -1px 0 0 rgba(236,231,223,.12); }
+.strip > div:first-child { padding-left: 0; }
+.strip .k { font-size: .75rem; color: var(--ink-3); }
+.strip .v { font-size: .8125rem; color: var(--ink); line-height: 1.35; }
+.story { display: grid; gap: 10px; }
+.story .pr { color: var(--ink); }
+.tl { color: var(--ink); text-decoration: underline; text-decoration-color: var(--spot-soft); text-underline-offset: .25em; font-size: .875rem; }
+.story h5 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.0625rem; color: var(--ink-display); }
+.story p { font-size: .9375rem; color: var(--ink-2); line-height: 1.6; max-width: 44ch; }
+.draft { font-size: .75rem; color: var(--spot-soft); }
+
+/* slider */
+.sl-wrap { position: relative; margin-right: -34px; }
+.ph .sl-wrap { margin-right: -18px; }
+.sl { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding: 4px 34px 10px 0; scrollbar-width: none; }
+.ph .sl { padding-right: 18px; }
+.sl::-webkit-scrollbar { display: none; }
+.sl figure { margin: 0; flex: none; scroll-snap-align: start; display: grid; gap: 7px; }
+.sl figure.tall { width: 38%; } .ph .sl figure.tall { width: 46%; }
+.sl figure.wide { width: 78%; } .ph .sl figure.wide { width: 86%; }
+.sl figure svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(236,231,223,.08), 0 12px 24px -16px rgba(0,0,0,.8); }
+.sl figcaption { font-size: .75rem; color: var(--ink-3); line-height: 1.4; }
+.sl-btn { all: unset; cursor: pointer; position: absolute; top: 38%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(20,16,13,.72); color: var(--ink); box-shadow: 0 0 0 1px rgba(236,231,223,.16); opacity: 0; transition: opacity .2s var(--ease); }
+.sl-wrap:hover .sl-btn, .sl-btn:focus-visible { opacity: 1; }
+.sl-btn:focus-visible { outline: 2px solid var(--spot-soft); }
+.sl-btn[disabled] { opacity: 0 !important; pointer-events: none; }
+.sl-btn.prev { left: -14px; } .sl-btn.next { right: 20px; }
+@media not ((hover: hover) and (pointer: fine)) { .sl-btn { display: none; } }
+.sl { overscroll-behavior-x: contain; }
+.ph .sl-btn { display: none; }
+
+/* shelf rows (B) */
+.shelf { display: grid; gap: 34px; }
+.srow { display: grid; gap: 12px; }
+.srow .ahead h4 { font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: 0; }
+.srow .sl figure.tall { width: 30%; } .ph .srow .sl figure.tall { width: 62%; }
+.srow .sl figure.wide { width: 62%; } .ph .srow .sl figure.wide { width: 80%; }
+.srow .problem { font-size: .875rem; color: var(--ink-2); line-height: 1.55; max-width: 46ch; }
+.srow .problem b { font-weight: 500; color: var(--ink); }
+.more { all: unset; cursor: pointer; font-size: .8125rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--spot-soft); text-underline-offset: .25em; justify-self: start; padding: 6px 0; }
+.more:focus-visible { outline: 2px solid var(--spot-soft); }
+.srow .did { font-size: .875rem; color: var(--ink-2); line-height: 1.55; max-width: 46ch; animation: rise .28s var(--ease); }
+.srow .did b { font-weight: 500; color: var(--ink); }
+
+/* picker (C) */
+.picker { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -6px; padding: 2px 6px 4px; }
+.picker::-webkit-scrollbar { display: none; }
+.pk { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 6px; padding: 6px 4px 12px; min-width: 64px; border-radius: 10px; position: relative; }
+.pk .ai { transition: transform .2s var(--ease); }
+.pk:hover .ai { transform: translateY(-2px); }
+.pk span { font-size: .75rem; color: var(--ink-3); text-align: center; line-height: 1.25; max-width: 70px; }
+.pk[aria-selected='true'] span { color: var(--ink); }
+.pk[aria-selected='true']::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: 2px; height: 2px; border-radius: 2px; background: var(--spot-soft); }
+.pk:focus-visible { outline: 2px solid var(--spot-soft); }
+.ph .pk { min-width: 0; flex: 1; } .ph .pk span { font-size: .6875rem; } .ph .picker { gap: 0; }
+
+/* blueprint */
+.bpgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .bpgrid { grid-template-columns: minmax(0, 1fr); } }
+.bp { width: 100%; max-width: 360px; height: auto; display: block; }
+.bp text { font-family: var(--sans); font-size: 10px; fill: var(--bp); }
+.bp .t2 { fill: var(--on-3); font-size: 9px; }
+.bp .box { fill: none; stroke: var(--bp); stroke-width: 1; }
+.bp .faintbox { fill: none; stroke: var(--bp-faint); stroke-dasharray: 3 3; }
+.bp .dim { stroke: var(--bp-faint); stroke-width: 1; fill: none; }
+.bp .hotfill { fill: oklch(0.78 0.12 45 / .12); stroke: var(--tag-new); stroke-width: 1.2; }
+.mapcol { display: grid; gap: 24px; min-width: 0; }
+pre.code { margin: 0; background: var(--raised); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: .78rem; line-height: 1.6; color: var(--on-2); }
+pre.code .k { color: var(--tag-changed); } pre.code .n { color: var(--tag-new); } pre.code .c { color: var(--on-3); }
+.pc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
+@media (max-width: 700px) { .pc { grid-template-columns: minmax(0, 1fr); } }
+
+/* evaluation */
+.tablewrap { overflow-x: auto; }
+table.ev { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 660px; }
+table.ev th, table.ev td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+table.ev thead th { font-weight: 500; color: var(--on-2); font-size: .8125rem; }
+table.ev td.s { font-variant-numeric: tabular-nums; width: 26%; }
+table.ev td.w { color: var(--on-3); font-variant-numeric: tabular-nums; }
+table.ev tfoot td { font-weight: 500; color: var(--on); border-bottom: 0; font-variant-numeric: tabular-nums; }
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--hair-2); }
+.dots i.f { background: var(--on-2); }
+.why { color: var(--on-3); font-size: .8125rem; display: block; margin-top: 4px; line-height: 1.45; }
+.best { color: var(--spot-soft); }
+.critics { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 40px; }
+.verdict { border-radius: 16px; background: var(--raised); padding: 28px; display: grid; gap: 16px; max-width: 880px; }
+.verdict h3 { font-size: 1.5rem; }
+.verdict ol { margin: 0; padding-left: 1.2em; color: var(--on-2); }
+.verdict li + li { margin-top: 8px; }
+.verdict b { color: var(--on); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+
+<header class="intro">
+  <p class="faint">Personal website · design exploration · 29 Nov 2026 · round 2</p>
+  <h1>My apps</h1>
+  <p class="lede">A new section, a little like an app store: six apps, and for each one a slider of screens and two short lines, the problem and what I built. Work stays as it is. Three ways to arrange it in the panel, all live.</p>
+  <div class="facts">
+    <div>
+      <h3>Borrowed from the App Store</h3>
+      <ul>
+        <li>Icon, name and a one-line subtitle per app.</li>
+        <li>A product page with screens that slide sideways, the next one peeking.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Left out on purpose</h3>
+      <ul>
+        <li>Get buttons, ratings, counts, badges, captions under screens and category labels. Each breaks a rule here or is noise.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Still drafts</h3>
+      <ul>
+        <li>All app copy is mine, from the apps' notes, for you to rewrite.</li>
+        <li>Screens are <span class="stand">stand-ins</span> until we take real screenshots. Cycle, Habits and Sideryus colours are guesses.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections of this study">
+  <ul>
+    <li><a href="#parts">Shared parts</a></li>
+    <li><a href="#a">A · The store list</a></li>
+    <li><a href="#b">B · Search results</a></li>
+    <li><a href="#c">C · Icon row</a></li>
+    <li><a href="#eval">Evaluation</a></li>
+  </ul>
+</nav>
+
+<!-- ───────── SHARED PARTS ───────── -->
+<section class="band" id="parts">
+  <div class="band-head">
+    <p class="kicker">What every variant shares</p>
+    <h2>One section, four new parts</h2>
+    <p class="idea">"My apps" becomes the seventh section: its own tab, its own lazily loaded chunk and its own copy in content.ts. The three variants differ only in how the list and the app page are arranged; the parts inside them are the same.</p>
+  </div>
+  <div class="anat">
+    <div><b>AppIcon</b><p>The app's own launcher icon redrawn as vector, in the store's rounded square. Never a shrunk picture.</p></div>
+    <div><b>ScreenshotSlider</b><p>A native sideways scroller with snap points, the next screen peeking. Chevrons on hover, arrow keys, swipe on touch. No captions; each screen has alt text.</p><p class="no">It must claim its own drag, as the record crate does: today a swipe that reaches a scroller's end turns the panel to the next section.</p></div>
+    <div><b>AppStory</b><p>Two short paragraphs, no headings: the problem (25 words at most, in full ink), then what I did (about 40). The order carries the structure.</p></div>
+    <div><b>One facts line</b><p>Where the store puts ratings: platform, what it's built with, where it lives, in one quiet line. No numbers.</p></div>
+  </div>
+  <div class="bpgrid">
+    <div class="tree"><ul>
+      <li><code>types.ts SECTION_IDS</code><span class="tag changed">changed</span> <span class="note">+ 'apps', after work; tab order, page turns, the swipe cycle and the document title follow it</span></li>
+      <li><code>registry.ts</code><span class="tag changed">changed</span> <span class="note">+ lazy AppsSection</span></li>
+      <li><code>content.ts</code><span class="tag changed">changed</span> <span class="note">sections.apps + apps: { intro, items }</span></li>
+      <li><code>AppsSection</code><span class="tag new">new</span> <span class="note">the variant's arrangement</span></li>
+      <li><code>apps/AppIcon · ScreenshotSlider · AppStory · AppPage</code><span class="tag new">new</span></li>
+      <li><code>usePanelGestures</code><span class="tag changed">changed</span> <span class="note">exempt the slider like .crate, for touch and wheel; overscroll contained</span></li>
+      <li><code>SectionPanel · tabs · genie</code><span class="tag reused">reused</span> <span class="note">first section with no object: the genie's no-object path and slide-only close have never run for real; a seventh tab must still fit a tablet's tab row</span></li>
+      <li><code>WorkSection</code><span class="tag reused">untouched</span></li>
+    </ul></div>
+<pre class="code"><span class="c">// types.ts</span>
+<span class="k">export const</span> SECTION_IDS = ['about', 'work', <span class="n">'apps'</span>, 'experience', 'bookshelf', 'music', 'contact']
+<span class="n">export interface AppScreen</span> { src: string; alt: string; caption?: string; shape: 'tall' | 'wide' }
+<span class="n">export interface AppEntry</span> {
+  id: string; title: string; subtitle: string
+  icon: AppIconKind                       <span class="c">// drawn glyph + its colour</span>
+  platform: string; builtWith: string; lives: string   <span class="c">// the info strip</span>
+  screens: AppScreen[]
+  problem: string; did: string           <span class="c">// the story, in your words</span>
+  href?: string; linkLabel?: string       <span class="c">// only if public</span>
+}
+<span class="c">// content.ts</span>
+sections.apps = { id: 'apps', navLabel: 'My apps', title: 'My apps', summary: '', roomLabel: 'My apps', objectName: '' }</pre>
+  </div>
+</section>
+
+<!-- ───────── A ───────── -->
+<section class="band" id="a">
+  <div class="band-head">
+    <p class="kicker">Variant A · list, then the app's page</p>
+    <h2>The store list</h2>
+    <p class="idea">The page opens as a store list: icon, name and subtitle, one row per app. Choosing one replaces the list with that app's page, as the store pushes a product page: "‹ My apps" top left, the header, the screens, then the two lines.</p>
+  </div>
+  <div class="stage">
+    <div class="mock"><div class="mock-cap"><b>Desktop panel</b><span>choose an app</span></div><div class="room-strip"><div class="mp" id="m-a-d"></div></div></div>
+    <div class="mock ph"><div class="mock-cap"><b>Phone sheet, an app open</b><span>390 wide</span></div><div class="room-strip phone-strip"><div class="mp" id="m-a-p"></div></div></div>
+  </div>
+  <div class="bpgrid">
+    <svg class="bp" viewBox="0 0 360 470" role="img" aria-label="Blueprint of variant A">
+      <rect class="box" x="10" y="10" width="160" height="440" rx="12"/><text x="20" y="30">List</text>
+      <text x="22" y="56" style="font-size:13px">My apps</text><text x="22" y="72" class="t2">lede</text>
+      <g><rect class="hotfill" x="22" y="88" width="22" height="22" rx="5"/><rect class="dim" x="52" y="92" width="80" height="5"/><rect class="dim" x="52" y="102" width="56" height="4"/>
+      <rect class="hotfill" x="22" y="122" width="22" height="22" rx="5"/><rect class="dim" x="52" y="126" width="80" height="5"/><rect class="dim" x="52" y="136" width="56" height="4"/>
+      <rect class="hotfill" x="22" y="156" width="22" height="22" rx="5"/><rect class="dim" x="52" y="160" width="80" height="5"/><rect class="dim" x="52" y="170" width="56" height="4"/>
+      <rect class="faintbox" x="22" y="190" width="136" height="100" rx="5"/></g>
+      <text class="t2" x="22" y="306">6 rows, 64px each, whole row is</text><text class="t2" x="22" y="318">one button (≥44px)</text>
+      <path d="M176 110 H190" class="dim"/><path d="M186 106 l4 4 -4 4" class="dim"/>
+      <rect class="box" x="194" y="10" width="156" height="440" rx="12"/><text x="204" y="30">App page</text>
+      <text x="204" y="50" class="t2">‹ My apps · top left, way out</text>
+      <rect class="hotfill" x="204" y="60" width="34" height="34" rx="8"/><text x="246" y="74">name · Geist 500</text><text x="246" y="88" class="t2">subtitle</text>
+      <text x="204" y="118" class="t2">platform · built with · lives</text>
+      <rect class="hotfill" x="204" y="136" width="54" height="114" rx="8"/><rect class="hotfill" x="264" y="136" width="54" height="114" rx="8"/><rect class="faintbox" x="324" y="136" width="26" height="114" rx="8"/>
+      <text x="204" y="266" class="t2">slider: next screen peeks past the</text><text x="204" y="278" class="t2">column edge; snap; ‹ › on hover</text>
+      <text x="204" y="304" class="t2">problem · full ink</text><rect class="dim" x="204" y="310" width="130" height="18"/>
+      <text x="204" y="350" class="t2">what I did</text><rect class="dim" x="204" y="356" width="130" height="26"/>
+      <text x="204" y="404" class="t2">Escape: back to the list first,</text><text x="204" y="416" class="t2">focus returns to the row</text>
+    </svg>
+    <div class="mapcol">
+      <div><h3>Components</h3><div class="tree"><ul>
+        <li><code>AppList</code><span class="tag new">new</span> <span class="note">rows as buttons; arrows, Home and End move between rows (rowIndexForKey from Work's desktop.ts)</span></li>
+        <li><code>AppPage</code><span class="tag new">new</span> <span class="note">pushed in place; heading takes focus; "‹ My apps" and Escape return to the row</span></li>
+        <li><code>Escape layering</code><span class="tag reused">pattern</span> <span class="note">the same capture WorkDesktop uses, so the first Escape closes the app, the second the panel</span></li>
+        <li><code>router</code><span class="tag reused">untouched</span> <span class="note">optional later: #apps-sleep style deep links</span></li>
+      </ul></div></div>
+      <div class="pc">
+        <div><h3>Strengths</h3><ul>
+          <li>Reads most like a store, and the list is short enough to scan whole.</li>
+          <li>Each app page has the full column: the slider and story at the panel's real sizes.</li>
+          <li>Clear flow: list, page, back. Matches your flow grammar.</li>
+        </ul></div>
+        <div><h3>Risks</h3><ul>
+          <li>The stories and screens sit one click deep; a scanner sees only names and subtitles.</li>
+          <li>Push state, focus return and an Escape layer to build, though Work's tablet already does all three.</li>
+          <li>The first view is a plain list unless each row carries the problem.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── B ───────── -->
+<section class="band" id="b">
+  <div class="band-head">
+    <p class="kicker">Variant B · everything on one scroll</p>
+    <h2>Search results</h2>
+    <p class="idea">Like the store's search results: each app shows its header, its screens and its two lines straight away. Nothing is behind a click.</p>
+  </div>
+  <div class="stage">
+    <div class="mock"><div class="mock-cap"><b>Desktop panel</b><span>scroll, slide, open "What I did"</span></div><div class="room-strip"><div class="mp" id="m-b-d"></div></div></div>
+    <div class="mock ph"><div class="mock-cap"><b>Phone sheet</b><span>390 wide</span></div><div class="room-strip phone-strip"><div class="mp" id="m-b-p"></div></div></div>
+  </div>
+  <div class="bpgrid">
+    <svg class="bp" viewBox="0 0 360 470" role="img" aria-label="Blueprint of variant B">
+      <rect class="box" x="10" y="10" width="340" height="450" rx="12"/>
+      <text x="24" y="36" style="font-size:13px">My apps</text><text x="24" y="52" class="t2">lede</text>
+      <g transform="translate(0 0)">
+        <rect class="hotfill" x="24" y="70" width="26" height="26" rx="6"/><text x="58" y="82">name · 500</text><text x="58" y="94" class="t2">subtitle · platform</text>
+        <rect class="hotfill" x="24" y="104" width="62" height="118" rx="8"/><rect class="hotfill" x="92" y="104" width="62" height="118" rx="8"/><rect class="hotfill" x="160" y="104" width="62" height="118" rx="8"/><rect class="faintbox" x="228" y="104" width="62" height="118" rx="8"/>
+        <text x="296" y="160" class="t2">peeks</text>
+        <text x="24" y="240" class="t2">problem · 1 line</text><text x="24" y="254" class="t2">what I did · 2 lines</text>
+      </g>
+      <line class="dim" x1="24" y1="270" x2="336" y2="270" stroke-dasharray="3 4"/><text class="t2" x="230" y="266">32px between apps</text>
+      <rect class="hotfill" x="24" y="284" width="26" height="26" rx="6"/><text x="58" y="300">next app</text>
+      <rect class="hotfill" x="24" y="318" width="62" height="118" rx="8"/><rect class="hotfill" x="92" y="318" width="62" height="118" rx="8"/><rect class="hotfill" x="160" y="318" width="62" height="118" rx="8"/>
+      <text x="230" y="380" class="t2">× 6 apps: about 6 screens</text><text x="230" y="392" class="t2">of panel on a laptop</text>
+    </svg>
+    <div class="mapcol">
+      <div><h3>Components</h3><div class="tree"><ul>
+        <li><code>AppResult</code><span class="tag new">new</span> <span class="note">header + slider + AppStory, repeated six times</span></li>
+        <li><code>ScreenshotSlider</code><span class="tag new">new</span> <span class="note">six on one page, so screens load lazily as each row comes near</span></li>
+        <li><code>AppPage</code><span class="tag reused">not needed</span> <span class="note">there is no second level</span></li>
+      </ul></div></div>
+      <div class="pc">
+        <div><h3>Strengths</h3><ul>
+          <li>Nothing hidden: a scanner sees every app's screens without a click.</li>
+          <li>No state at all: no push, no disclosure, no extra Escape layer.</li>
+          <li>Closest to how the store shows results, so it feels familiar at once.</li>
+        </ul></div>
+        <div><h3>Risks</h3><ul>
+          <li>The longest page in the panel: six sliders stacked, about six screens of scrolling on a laptop.</li>
+          <li>Eighteen screens at once is busy for a quiet panel, and the heaviest to load.</li>
+          <li>Six sideways sliders inside a sheet that itself swipes sideways between sections.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── C ───────── -->
+<section class="band" id="c">
+  <div class="band-head">
+    <p class="kicker">Variant C · picker above, page below</p>
+    <h2>Icon row</h2>
+    <p class="idea">The six icons sit in a row under the lede and work like the panel's own tabs, the chosen one marked with the same vermilion line. Its page fills the rest. The first app shows from the start, so the page is complete before anyone clicks.</p>
+  </div>
+  <div class="stage">
+    <div class="mock"><div class="mock-cap"><b>Desktop panel</b><span>choose an icon</span></div><div class="room-strip"><div class="mp" id="m-c-d"></div></div></div>
+    <div class="mock ph"><div class="mock-cap"><b>Phone sheet</b><span>390 wide</span></div><div class="room-strip phone-strip"><div class="mp" id="m-c-p"></div></div></div>
+  </div>
+  <div class="bpgrid">
+    <svg class="bp" viewBox="0 0 360 470" role="img" aria-label="Blueprint of variant C">
+      <rect class="box" x="10" y="10" width="340" height="450" rx="12"/>
+      <text x="24" y="36" style="font-size:13px">My apps</text><text x="24" y="52" class="t2">lede</text>
+      <g><rect class="hotfill" x="24" y="66" width="32" height="32" rx="7"/><rect class="dim" x="68" y="66" width="32" height="32" rx="7"/><rect class="dim" x="112" y="66" width="32" height="32" rx="7"/><rect class="dim" x="156" y="66" width="32" height="32" rx="7"/><rect class="dim" x="200" y="66" width="32" height="32" rx="7"/><rect class="dim" x="244" y="66" width="32" height="32" rx="7"/>
+      <line x1="32" y1="114" x2="48" y2="114" stroke="var(--tag-new)" stroke-width="2"/></g>
+      <text x="284" y="80" class="t2">tablist,</text><text x="284" y="92" class="t2">arrows move</text>
+      <line class="dim" x1="24" y1="124" x2="336" y2="124" stroke-dasharray="3 4"/>
+      <text x="24" y="146">tabpanel: the chosen app</text>
+      <rect class="hotfill" x="24" y="156" width="34" height="34" rx="8"/><text x="66" y="170">name · Geist 500</text><text x="66" y="184" class="t2">subtitle</text>
+      <text x="24" y="212" class="t2">platform · built with · lives</text>
+      <rect class="hotfill" x="24" y="228" width="72" height="140" rx="8"/><rect class="hotfill" x="104" y="228" width="72" height="140" rx="8"/><rect class="hotfill" x="184" y="228" width="72" height="140" rx="8"/><rect class="faintbox" x="264" y="228" width="72" height="140" rx="8"/>
+      <text x="24" y="392" class="t2">problem · full ink</text><rect class="dim" x="24" y="398" width="200" height="12"/>
+      <text x="24" y="428" class="t2">what I did</text><rect class="dim" x="24" y="434" width="200" height="14"/>
+    </svg>
+    <div class="mapcol">
+      <div><h3>Components</h3><div class="tree"><ul>
+        <li><code>AppPicker</code><span class="tag new">new</span> <span class="note">role=tablist; roving focus with arrows, Home, End; the ink mark reuses the panel tabs' style</span></li>
+        <li><code>AppPage</code><span class="tag new">new</span> <span class="note">role=tabpanel, labelled by its icon; swaps with a short crossfade</span></li>
+        <li><code>Escape layering</code><span class="tag reused">not needed</span> <span class="note">no page inside a page, so Escape just closes the panel</span></li>
+      </ul></div></div>
+      <div class="pc">
+        <div><h3>Strengths</h3><ul>
+          <li>Complete at rest: one app's screens and story are visible on arrival, and all six icons are one click away.</li>
+          <li>No push and no back link, so no second way out to explain.</li>
+          <li>Looks like the panel's own tabs, with one vermilion mark.</li>
+        </ul></div>
+        <div><h3>Risks</h3><ul>
+          <li>Tabs inside tabs, and the app colours become navigation, crowding the one accent.</li>
+          <li>The first app gets the first impression, so the order is an editorial choice.</li>
+          <li>At the 14px label floor six names don't fit a phone; the row would scroll, or drop to icons alone.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── EVALUATION ───────── -->
+<section class="band" id="eval">
+  <div class="band-head">
+    <p class="kicker">Evaluation</p>
+    <h2>How they compare</h2>
+    <p class="idea">The same two critics as round one reviewed this round on their own: one for the design system and code, one for UX and your preferences. This time they agreed: A, with each app's problem written into its row. The scores are mine, set after reading both.</p>
+  </div>
+  <div class="tablewrap">
+<table class="ev">
+  <thead><tr><th>Criterion</th><th>Weight</th><th>A · store list</th><th>B · search results</th><th>C · icon row</th></tr></thead>
+  <tbody>
+    <tr><td>A little like the App Store, without its noise</td><td class="w">15</td>
+      <td class="s best"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">List, then a pushed product page: the store's own shape.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">A real store pattern, but eighteen screens is the noise.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">The page is store-like; the icon row reads as a dock.</span></td></tr>
+    <tr><td>Fits the design system</td><td class="w">20</td>
+      <td class="s best"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Flat rows set apart by space; the push mirrors Work's tablet.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span>2<span class="why">Breaks "less on the page"; no page per app.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">App colours become navigation beside the one accent.</span></td></tr>
+    <tr><td>A scanner gets what and why</td><td class="w">20</td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">Names and subtitles; the story is one click deep (fixed in the refined version below).</span></td>
+      <td class="s best"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Everything shows, until they tire around the second slider.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">One app complete; five are icons.</span></td></tr>
+    <tr><td>Phone and accessibility</td><td class="w">15</td>
+      <td class="s best"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Focus to the heading and back; Escape goes back first.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span>2<span class="why">Six sliders in a sheet that swipes sideways.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">Correct tablist; names don't fit a phone at 14px.</span></td></tr>
+    <tr><td>Architecture</td><td class="w">15</td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Reuses Work's Escape capture and row keys.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">Simple, but six slider instances with lazy loading.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Tablist and panel stand alone.</span></td></tr>
+    <tr><td>Effort and regression risk</td><td class="w">15</td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span>3<span class="why">Push state, focus return, an Escape layer.</span></td>
+      <td class="s"><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span>2<span class="why">The most gesture traps on a phone.</span></td>
+      <td class="s best"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>4<span class="why">Least state of the three.</span></td></tr>
+  </tbody>
+  <tfoot><tr><td>Weighted, out of 100</td><td></td><td class="best">73</td><td>54</td><td>66</td></tr></tfoot>
+</table>
+</div>
+
+<div class="critics">
+  <div>
+    <h3>UX critic: A, with the why in every row</h3>
+    <ul>
+      <li>In 10 seconds: A says "six small Android apps", B "real apps, each with a reason" until the second slider, C "a thoughtful sleep app and five icons".</li>
+      <li>Drop the "The problem" and "What I did" headings: labels repeated six times. Two plain paragraphs carry it.</li>
+      <li>Redraw each app's own launcher icon as vector; Sleep and Sideryus both had a crescent.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Code critic: A, with slider fixes</h3>
+    <ul>
+      <li>The slider must claim its drag like the record crate, for touch and wheel, or a swipe at its end turns the section.</li>
+      <li>Clip the peek on the page, don't bleed past it, or the whole panel becomes a sideways scroller.</li>
+      <li>Keep the list mounted under the page, as Work keeps its rows, so scroll and focus come back.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Risks neither variant solves</h3>
+    <ul>
+      <li>No way in from the room or the masthead: only the tab row of an open panel.</li>
+      <li>Real Cycle and Sleep screenshots would publish your own health data; they need demo data.</li>
+      <li>Wardrobe's accent is the site's own vermilion.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="verdict">
+  <h3>Recommendation: A, refined</h3>
+  <p class="muted">The store list, with each row's second line being the problem itself. A scanner reads all six stories without a click; a reader opens one for the screens and what I did. Live below.</p>
+  <div class="stage">
+    <div class="mock"><div class="mock-cap"><b>Desktop panel</b><span>choose an app</span></div><div class="room-strip"><div class="mp" id="m-r-d"></div></div></div>
+    <div class="mock ph"><div class="mock-cap"><b>Phone sheet</b><span>390 wide</span></div><div class="room-strip phone-strip"><div class="mp" id="m-r-p"></div></div></div>
+  </div>
+  <h3 style="font-size:1.125rem;margin-top:8px">Decisions that are yours</h3>
+  <ol>
+    <li><b>Go with A refined</b>, or C as the lighter fallback.</li>
+    <li><b>How visitors find it</b>: tab only, a painted object in the room later, or a fourth masthead link.</li>
+    <li><b>Screens</b>: real screenshots with demo data for Sleep and Cycle, and stand-in clothes for Wardrobe.</li>
+    <li><b>Copy</b>: every subtitle and both lines per app are drafts for your words. Sideryus or Sidereus.</li>
+  </ol>
+</div>
+</section>
+
+</div>
+
+<script>
+/* ───── content: drafts only ───── */
+const APPS = [
+  { id: 'sleep', title: 'Sleep Score', subtitle: 'A sleep score I can read from the home screen', platform: 'Android widget', built: 'Kotlin, Compose, Glance', lives: 'On my phone',
+    pal: { bg: '#221D3F', surf: '#2E2852', ink: '#EDE7F6', acc: 'oklch(0.86 0.06 350)', mute: 'rgba(237,231,246,.45)' },
+    caps: ['The widget: a sleeping cat whose face says how it went', 'Tonight’s score and its four parts', 'Weeks and months of sleep'],
+    problem: 'My phone tracks my sleep, but its health app has no widget that tells me how the night went.',
+    did: 'So I built one. It reads my sleep through Health Connect, scores each night from duration, regularity, wake-ups and stages, and shows a sleeping cat whose face gives the answer.' },
+  { id: 'cycle', title: 'Cycle tracker', subtitle: 'My cycle at a glance, without opening an app', platform: 'Android widget', built: 'Kotlin, Compose, Glance', lives: 'On my phone', stand: true,
+    pal: { bg: '#2a1f22', surf: '#3a2b2f', ink: '#F3E9EA', acc: 'oklch(0.72 0.1 15)', mute: 'rgba(243,233,234,.45)' },
+    caps: ['The widget on my home screen', 'The cycle as a ring', 'The month at a glance'],
+    problem: 'My period app keeps the data, but I wanted to see where I am in my cycle without opening it.',
+    did: 'An app and widget that read my periods through Health Connect. I tested every face at my phone’s real widget sizes, so each mark is big enough to see.' },
+  { id: 'wardrobe', title: 'Wardrobe', subtitle: 'What to wear today, from what I own', platform: 'Android widget', built: 'Kotlin, Room, Open-Meteo', lives: 'On my phone, in testing',
+    pal: { bg: '#161513', surf: '#262421', ink: '#EFE9DE', acc: '#E4673F', mute: 'rgba(239,233,222,.45)' },
+    caps: ['Today’s outfit, with the weather', 'The week, planned with a touch', 'Every piece I own'],
+    problem: 'Every morning I chose what to wear from everything I own, with one eye on the weather.',
+    did: 'An app that knows each piece as a photo cut-out and suggests an outfit for today or the week, from the forecast and sourced styling advice. Rain brings the umbrella.' },
+  { id: 'almanac', title: 'Sideryus', subtitle: 'Rituals and tips, each with its source', platform: 'Android widget', built: 'Kotlin, Compose, Glance', lives: 'On my phone', stand: true,
+    pal: { bg: 'oklch(0.22 0.035 262)', surf: 'oklch(0.28 0.04 262)', ink: 'oklch(0.93 0.015 250)', acc: 'oklch(0.86 0.03 250)', mute: 'oklch(0.93 0.015 250 / .45)' },
+    caps: ['Today: the moon, the feast, the weekday', 'An entry, with the book that opens its source', 'Special days through the year'],
+    problem: 'Rituals and tips online are scattered, repeated, and rarely say where they come from.',
+    did: 'A sourced almanac. Every entry is tagged by tradition and has a small book that opens its source; today’s page shows the moon, feast days and the Wheel of the Year.' },
+  { id: 'plan', title: 'Apartment studio', subtitle: 'Furnishing a new home at true scale', platform: 'Web', built: 'React, Three.js, Cloudflare', lives: 'Private, on request', wide: true, link: 'Ask me for access',
+    pal: { bg: '#f6f3ee', surf: '#fffdf9', ink: '#2b2723', acc: '#2f4a6d', mute: 'rgba(43,39,35,.45)' },
+    caps: ['The plan at true scale', 'Walking through it in 3D', 'The shopping list with costs'],
+    problem: 'Furnishing a new home from flat drawings, I couldn’t tell what would really fit.',
+    did: 'A planner built on openPlan3D: to-scale 2D and 3D plans from the official drawings, real-size furniture with clearance checks, and a shopping list with costs.' },
+  { id: 'habits', title: 'Habit tracker', subtitle: 'A calm week of habits, without streaks', platform: 'Android widget', built: 'Kotlin, Compose, Glance', lives: 'On my phone', stand: true,
+    pal: { bg: 'oklch(0.95 0.008 85)', surf: 'oklch(0.985 0.004 85)', ink: 'oklch(0.22 0.01 45)', acc: 'oklch(0.5 0.06 160)', mute: 'oklch(0.22 0.01 45 / .4)' },
+    caps: ['The widget: no counts, no streaks', 'My habits this week', 'Styling a widget, with a live preview'],
+    problem: 'Habit apps push streaks and numbers. I wanted a calm look at my week.',
+    did: 'A tracker built around its widgets. No counts and no streaks: the week at a glance, with today as a solid disc that rings once it’s done.' },
+];
+
+/* ───── icons ───── */
+const GLYPH = {
+  sleep: (p) => `<path d="M12 34 V18 l6 5 h12 l6 -5 V34 a12 9 0 0 1 -24 0Z" fill="oklch(0.82 0.05 60)" transform="translate(0 -2)"/><path d="M17 28 q2.5 2 5 0 M26 28 q2.5 2 5 0" stroke="#3a2a22" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M36 9 h5 l-5 5 h5" stroke="${p.acc}" stroke-width="1.6" fill="none"/>`,
+  cycle: (p) => `<circle cx="24" cy="24" r="11" fill="none" stroke="${p.mute}" stroke-width="4"/><path d="M24 13 a11 11 0 0 1 10.5 7.5" fill="none" stroke="${p.acc}" stroke-width="4" stroke-linecap="round"/>`,
+  wardrobe: (p) => `<path d="M24 13 a3.5 3.5 0 1 1 3.5 3.5 v3" fill="none" stroke="${p.acc}" stroke-width="2.4" stroke-linecap="round"/><path d="M24 20 L12 30 H36 Z" fill="none" stroke="${p.acc}" stroke-width="2.4" stroke-linejoin="round"/>`,
+  almanac: (p) => `<path d="M28 31 a10 10 0 1 1 -8 -12 a8 8 0 0 0 8 12Z" fill="${p.acc}"/><path d="M34 14 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="${p.ink}"/>`,
+  plan: (p) => `<path d="M13 14 H35 V34 H13 Z M24 14 V27 M13 26 H19" fill="none" stroke="${p.acc}" stroke-width="2.4"/><rect x="27" y="17" width="5" height="5" rx="1" fill="#6b4a33"/>`,
+  habits: (p) => [0,1,2,3].map(i => i === 3 ? `<circle cx="${12 + i * 8}" cy="24" r="4" fill="${p.ink}"/>` : `<circle cx="${12 + i * 8}" cy="24" r="3" fill="none" stroke="${p.acc}" stroke-width="1.6"/>`).join(''),
+};
+const icon = (a, size) => `<span class="ai" style="width:${size}px;height:${size}px"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="${a.id === 'wardrobe' ? '#24211e' : a.pal.bg}"/>${GLYPH[a.id](a.pal)}</svg></span>`;
+
+/* ───── stand-in screens ───── */
+const T = (x, y, s, fill, txt, w = 400, anchor = 'start') => `<text x="${x}" y="${y}" font-family="Geist, sans-serif" font-size="${s}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}">${txt}</text>`;
+const bar = (x, y, w, h, f, r = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+function tall(a, i) {
+  const p = a.pal; let body = '';
+  const head = (t) => T(14, 46, 15, p.ink, t, 500);
+  if (i === 0) { /* home screen with the widget */
+    body = `<rect width="180" height="390" fill="${p.bg}"/><rect width="180" height="390" fill="#000" opacity=".25"/>` + T(90, 40, 22, p.ink, '9:41', 300, 'middle') + T(90, 56, 8, p.mute, 'Sunday 29 November', 400, 'middle') +
+      `<g transform="translate(14 76)">${WIDGET[a.id](p)}</g>` +
+      [0,1,2,3].map(c => [0,1].map(r => `<rect x="${22 + c * 38}" y="${270 + r * 44}" width="24" height="24" rx="6" fill="${p.ink}" opacity=".14"/>`).join('')).join('') +
+      `<rect x="14" y="356" width="152" height="22" rx="11" fill="${p.ink}" opacity=".08"/>`;
+  } else {
+    body = `<rect width="180" height="390" fill="${p.bg}"/>` + head(HD[a.id][i]) + MAIN[a.id](p, i);
+  }
+  return `<svg viewBox="0 0 180 390" aria-hidden="true">${body}</svg>`;
+}
+const HD = { sleep: ['', 'Tonight', 'History'], cycle: ['', 'My cycle', 'November'], wardrobe: ['', 'This week', 'My pieces'], almanac: ['', 'Entry', 'Special days'], habits: ['', 'This week', 'Widget style'] };
+const WIDGET = {
+  sleep: (p) => `<rect width="152" height="152" rx="20" fill="${p.surf}"/><ellipse cx="76" cy="92" rx="44" ry="22" fill="oklch(0.82 0.05 60)"/><circle cx="48" cy="82" r="19" fill="oklch(0.82 0.05 60)"/><path d="M35 70 l4 -12 7 9z M56 66 l7 -10 3 12z" fill="oklch(0.82 0.05 60)"/><path d="M39 84 q4 3 7 0 M51 84 q4 3 7 0" stroke="#3a2a22" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M110 36 h9 l-9 9 h9" stroke="${p.acc}" stroke-width="2.4" fill="none"/>` + T(76, 136, 11, p.acc, 'A good night', 400, 'middle'),
+  cycle: (p) => `<rect width="152" height="152" rx="20" fill="${p.surf}"/><circle cx="76" cy="70" r="42" fill="none" stroke="${p.mute}" stroke-width="9" opacity=".5"/><path d="M76 28 a42 42 0 0 1 40 29" fill="none" stroke="${p.acc}" stroke-width="9" stroke-linecap="round"/><circle cx="106" cy="40" r="7" fill="${p.ink}"/>` + T(76, 76, 14, p.ink, 'Day 6', 400, 'middle'),
+  wardrobe: (p) => `<rect width="152" height="152" rx="20" fill="${p.surf}"/>` + T(14, 26, 12, p.ink, 'Today') + `<circle cx="56" cy="22" r="3" fill="${p.acc}"/>` + T(14, 42, 9, p.mute, 'Rain, 9°') + `<path d="M40 60 h40 l10 16 -12 5 v40 h-36 v-40 l-12 -5z" fill="oklch(0.62 0.05 40)"/><rect x="96" y="60" width="26" height="72" rx="6" fill="oklch(0.38 0.03 250)"/>`,
+  almanac: (p) => `<rect width="152" height="152" rx="20" fill="${p.surf}"/><circle cx="76" cy="62" r="28" fill="${p.acc}"/><circle cx="88" cy="56" r="26" fill="${p.surf}"/>` + T(76, 116, 11, p.ink, 'Waxing crescent', 400, 'middle') + T(76, 132, 9, p.mute, 'St Andrew’s Eve', 400, 'middle'),
+  habits: (p) => `<rect width="152" height="152" rx="20" fill="${p.surf}"/>` + [0,1,2].map(r => [0,1,2,3,4,5,6].map(c => { const x = 22 + c * 18, y = 40 + r * 34; const today = c === 4; return today ? `<circle cx="${x}" cy="${y}" r="7" fill="${r === 0 ? p.ink : 'none'}" stroke="${p.ink}" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="${c < 4 && (c + r) % 3 ? p.acc : 'none'}" stroke="${p.acc}" stroke-width="1.4"/>`; }).join('')).join(''),
+};
+const MAIN = {
+  sleep: (p, i) => i === 1
+    ? `<circle cx="90" cy="130" r="54" fill="none" stroke="${p.surf}" stroke-width="12"/><path d="M90 76 a54 54 0 1 1 -46 82" fill="none" stroke="${p.acc}" stroke-width="12" stroke-linecap="round"/>` + T(90, 138, 26, p.ink, '82', 300, 'middle') + ['Duration','Regularity','Wake-ups','Stages'].map((k, j) => T(18, 222 + j * 30, 10, p.ink, k) + bar(90, 214 + j * 30, 72, 6, p.surf) + bar(90, 214 + j * 30, [60, 44, 52, 30][j], 6, p.acc)).join('')
+    : [...Array(7)].map((_, j) => { const h = [70, 92, 60, 104, 84, 96, 76][j]; return bar(20 + j * 21, 230 - h, 14, h * .45, 'oklch(0.55 0.08 290)', 2) + bar(20 + j * 21, 230 - h * .55, 14, h * .35, p.acc, 2) + bar(20 + j * 21, 230 - h * .2, 14, h * .2, p.surf, 2); }).join('') + `<line x1="16" y1="150" x2="166" y2="150" stroke="${p.ink}" stroke-dasharray="3 3" opacity=".4"/>` + T(18, 262, 10, p.mute, 'Week · Month · 6 months · Year'),
+  cycle: (p, i) => i === 1
+    ? `<circle cx="90" cy="150" r="62" fill="none" stroke="${p.surf}" stroke-width="16"/><path d="M90 88 a62 62 0 0 1 58 40" fill="none" stroke="${p.acc}" stroke-width="16" stroke-linecap="round"/>` + T(90, 156, 18, p.ink, 'Day 6', 400, 'middle') + bar(18, 250, 144, 8, p.surf) + bar(18, 272, 110, 8, p.surf)
+    : [...Array(35)].map((_, j) => { const x = 22 + (j % 7) * 21, y = 80 + Math.floor(j / 7) * 26; const on = j >= 3 && j <= 7; return `<circle cx="${x}" cy="${y}" r="${j === 9 ? 8 : 6}" fill="${on ? p.acc : j === 9 ? p.ink : p.surf}"/>`; }).join(''),
+  wardrobe: (p, i) => i === 1
+    ? ['Mon','Tue','Wed','Thu','Fri'].map((d, j) => T(18, 86 + j * 50, 10, p.ink, d) + bar(54, 70 + j * 50, 108, 36, p.surf, 8) + `<rect x="62" y="76" width="16" height="24" rx="3" transform="translate(0 ${j * 50})" fill="oklch(0.6 0.05 ${30 + j * 40})"/><rect x="84" y="76" width="12" height="24" rx="3" transform="translate(0 ${j * 50})" fill="oklch(0.4 0.03 250)"/>` + (j === 1 ? `<circle cx="150" cy="${88 + j * 50}" r="3" fill="${p.acc}"/>` : '')).join('')
+    : [...Array(9)].map((_, j) => bar(16 + (j % 3) * 52, 66 + Math.floor(j / 3) * 64, 44, 56, p.surf, 8) + `<rect x="${28 + (j % 3) * 52}" y="${78 + Math.floor(j / 3) * 64}" width="20" height="32" rx="4" fill="oklch(0.6 0.05 ${20 + j * 35})"/>`).join(''),
+  almanac: (p, i) => i === 1
+    ? T(18, 76, 12, p.ink, 'Salt at the threshold', 500) + T(18, 92, 9, p.mute, 'Folk practice · Europe') + [0,1,2,3,4,5].map(j => bar(18, 110 + j * 14, [140, 132, 144, 120, 138, 90][j], 5, p.surf)).join('') + `<rect x="18" y="210" width="20" height="16" rx="2" fill="none" stroke="${p.acc}" stroke-width="1.6"/><line x1="28" y1="210" x2="28" y2="226" stroke="${p.acc}" stroke-width="1.2"/>` + T(44, 222, 9, p.ink, 'Source')
+    : ['Wheel of the Year', 'New moon', 'Full moon', 'Solstice', 'Feast day'].map((k, j) => `<circle cx="26" cy="${80 + j * 34}" r="8" fill="${j % 2 ? p.acc : p.surf}"/>` + T(42, 84 + j * 34, 10, p.ink, k) + T(162, 84 + j * 34, 9, p.mute, ['21 Dec','1 Dec','15 Dec','21 Dec','8 Dec'][j], 400, 'end')).join(''),
+  habits: (p, i) => i === 1
+    ? ['Piano','Stretch','Read','Water'].map((h, j) => T(18, 86 + j * 44, 11, p.ink, h, 500) + [0,1,2,3,4,5,6].map(c => c === 4 ? `<circle cx="${22 + c * 21}" cy="${100 + j * 44}" r="6.5" fill="${j < 2 ? p.ink : 'none'}" stroke="${p.ink}" stroke-width="1.8"/>` : `<circle cx="${22 + c * 21}" cy="${100 + j * 44}" r="5" fill="${c < 4 && (c + j) % 3 ? p.acc : 'none'}" stroke="${p.acc}" stroke-width="1.3"/>`).join('')).join('')
+    : `<rect x="18" y="66" width="144" height="92" rx="14" fill="${p.acc}" opacity=".85"/>` + [0,1,2,3,4,5,6].map(c => `<circle cx="${34 + c * 19}" cy="112" r="5" fill="${c === 4 ? p.surf : 'none'}" stroke="${p.surf}" stroke-width="1.4"/>`).join('') + ['Background','Opacity','Corners','Day colour'].map((k, j) => T(18, 190 + j * 28, 10, p.ink, k) + bar(90, 182 + j * 28, 72, 8, p.ink, 4) ).join('').replaceAll(`fill="${p.ink}"/>`, `fill="${p.ink}" opacity=".15"/>`),
+};
+function wide(a, i) {
+  const p = a.pal; let b = `<rect width="320" height="200" fill="${p.bg}"/>`;
+  if (i === 0) b += `<rect x="12" y="12" width="56" height="176" rx="6" fill="${p.surf}"/>` + [0,1,2,3].map(j => bar(20, 24 + j * 16, 40, 6, p.mute)).join('') + `<path d="M96 30 H296 V176 H96 Z M196 30 V128 M96 118 H150" fill="none" stroke="${p.ink}" stroke-width="5"/><rect x="110" y="44" width="56" height="40" rx="3" fill="#2a6f73"/><circle cx="250" cy="74" r="16" fill="#6b4a33"/><rect x="226" y="146" width="52" height="16" rx="3" fill="${p.acc}"/><path d="M100 188 H292" stroke="#E4673F" stroke-width="1.5"/>`;
+  if (i === 1) b += `<rect width="320" height="200" fill="oklch(0.85 0.02 70)"/><path d="M0 140 L120 110 L320 130 V200 H0Z" fill="oklch(0.72 0.03 60)"/><path d="M120 110 V30 L320 50 V130Z" fill="oklch(0.93 0.01 80)"/><path d="M0 140 V40 L120 30 V110Z" fill="oklch(0.88 0.015 75)"/><rect x="150" y="96" width="90" height="34" rx="4" fill="#2a6f73"/><rect x="160" y="80" width="70" height="20" rx="3" fill="oklch(0.95 0.01 80)"/><rect x="40" y="106" width="40" height="30" rx="3" fill="#6b4a33"/>`;
+  if (i === 2) b += T(16, 30, 13, p.ink, 'Shopping list', 500) + ['Bed frame','Sofa','Desk','Rug','Lamp'].map((k, j) => T(16, 60 + j * 26, 11, p.ink, k) + T(200, 60 + j * 26, 10, p.mute, ['Bedroom','Living','Study','Living','Study'][j]) + T(304, 60 + j * 26, 11, p.ink, '—', 400, 'end')).join('') + bar(16, 186, 288, 1, p.mute);
+  return `<svg viewBox="0 0 320 200" aria-hidden="true">${b}</svg>`;
+}
+const screens = (a) => a.caps.map((c, i) => `<figure class="${a.wide ? 'wide' : 'tall'}" role="img" aria-label="${c}">${a.wide ? wide(a, i) : tall(a, i)}</figure>`).join('');
+
+/* ───── shared parts ───── */
+const TABS = ['About', 'Work', 'My apps', 'Experience', 'Bookshelf', 'Music', 'Contact'];
+const chrome = (inner) => `<div class="mp-bar"><div class="mp-tabs">${TABS.map(t => `<span class="${t === 'My apps' ? 'cur' : ''}">${t}</span>`).join('')}</div><span class="mp-close" aria-hidden="true">×</span></div><div class="mp-scroll"><div class="mp-body">${inner}</div></div>`;
+const backSvg = `<svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const strip = (a) => `<p class="facts1">${a.platform} · ${a.built} · ${a.lives}</p>`;
+const slider = (a) => `<div class="sl-wrap"><div class="sl" tabindex="0" role="group" aria-label="Screens of ${a.title}">${screens(a)}</div><button type="button" class="sl-btn prev" aria-label="Previous screen">‹</button><button type="button" class="sl-btn next" aria-label="Next screen">›</button></div>`;
+const story = (a) => `<div class="story"><p class="pr">${a.problem}</p><p>${a.did}</p>${a.link ? `<p><a class="tl" href="#contact" onclick="return false">${a.link}</a></p>` : ''}</div>`;
+const head = (a, size, tag = 'h4') => `<div class="ahead">${icon(a, size)}<div><${tag} tabindex="-1">${a.title}</${tag}><p class="sub">${a.subtitle}</p></div></div>`;
+const LEDE = 'Small apps I made to fix things in my own days.';
+
+function wireSliders(root) {
+  root.querySelectorAll('.sl-wrap').forEach(w => {
+    const sl = w.querySelector('.sl'), prev = w.querySelector('.prev'), next = w.querySelector('.next');
+    const step = () => (sl.querySelector('figure')?.getBoundingClientRect().width || 120) + 12;
+    const sync = () => { prev.disabled = sl.scrollLeft < 4; next.disabled = sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 4; };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    prev.onclick = () => sl.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+    next.onclick = () => sl.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+    sl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); next.onclick(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.onclick(); } });
+    sl.addEventListener('scroll', sync, { passive: true }); requestAnimationFrame(sync);
+  });
+}
+
+/* ───── A: list, then page ───── */
+function variantA(el, startOpen, refined) {
+  const list = () => `<div class="mp-title">My apps</div><p class="mp-lede">${LEDE}</p><ul class="list${refined ? ' refined' : ''}" aria-label="My apps">${APPS.map(a => `<li><button type="button" class="lrow" data-id="${a.id}">${icon(a, 52)}<span><span class="nm">${a.title}</span><span class="sub">${refined ? a.problem : a.subtitle}</span></span><span class="chev" aria-hidden="true">›</span></button></li>`).join('')}</ul>`;
+  const page = (a) => `<div class="apage" role="region" aria-label="${a.title}"><button type="button" class="back">${backSvg}My apps</button>${head(a, 72)}${strip(a)}${slider(a)}${story(a)}</div>`;
+  let opener = null;
+  const body = () => el.querySelector('.mp-body'), scroller = () => el.querySelector('.mp-scroll');
+  const showList = (focusId) => { body().innerHTML = list(); scroller().scrollTop = 0; if (focusId) body().querySelector(`[data-id="${focusId}"]`)?.focus(); };
+  const showPage = (id, focus = true) => { body().innerHTML = page(APPS.find(a => a.id === id)); scroller().scrollTop = 0; wireSliders(el); opener = id; if (focus) body().querySelector('h4').focus({ preventScroll: true }); };
+  el.innerHTML = chrome('');
+  startOpen ? showPage(startOpen, false) : showList();
+  el.addEventListener('click', (e) => { const r = e.target.closest('.lrow'); if (r) showPage(r.dataset.id); if (e.target.closest('.back')) showList(opener); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.querySelector('.apage')) { e.stopPropagation(); showList(opener); } });
+}
+
+/* ───── B: search results ───── */
+function variantB(el) {
+  const row = (a) => `<article class="srow">${head(a, 48)}${slider(a)}${story(a)}</article>`;
+  el.innerHTML = chrome(`<div class="mp-title">My apps</div><p class="mp-lede">${LEDE}</p><div class="shelf">${APPS.map(row).join('')}</div>`);
+  wireSliders(el);
+  el.addEventListener('click', (e) => {
+    const m = e.target.closest('.more'); if (!m) return;
+    const open = m.getAttribute('aria-expanded') === 'true';
+    const a = APPS.find(x => x.id === m.dataset.id);
+    if (open) { m.nextElementSibling?.remove(); m.setAttribute('aria-expanded', 'false'); m.textContent = 'What I did'; }
+    else { m.insertAdjacentHTML('afterend', `<p class="did"><b>What I did.</b> ${a.did}</p>`); m.setAttribute('aria-expanded', 'true'); m.textContent = 'Less'; }
+  });
+}
+
+/* ───── C: icon row as tabs ───── */
+function variantC(el, start) {
+  const uid = el.id;
+  el.innerHTML = chrome(`<div class="mp-title">My apps</div><p class="mp-lede">${LEDE}</p><div class="picker" role="tablist" aria-label="My apps">${APPS.map(a => `<button type="button" class="pk" role="tab" id="${uid}-t-${a.id}" data-id="${a.id}" aria-selected="false" tabindex="-1">${icon(a, 48)}<span>${a.title}</span></button>`).join('')}</div><div class="cpanel" role="tabpanel"></div>`);
+  const panel = el.querySelector('.cpanel'); const tabs = [...el.querySelectorAll('.pk')];
+  const pick = (id, focus) => {
+    tabs.forEach(t => { const on = t.dataset.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    const a = APPS.find(x => x.id === id);
+    panel.setAttribute('aria-labelledby', `${uid}-t-${id}`);
+    panel.innerHTML = `<div class="apage">${head(a, 64)}${strip(a)}${slider(a)}${story(a)}</div>`; wireSliders(panel);
+  };
+  pick(start, false);
+  el.addEventListener('click', (e) => { const t = e.target.closest('.pk'); if (t) pick(t.dataset.id, false); });
+  el.querySelector('.picker').addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return;
+    e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length].dataset.id, true);
+  });
+}
+
+variantA(document.getElementById('m-a-d'));
+variantA(document.getElementById('m-a-p'), 'sleep');
+variantB(document.getElementById('m-b-d'));
+variantB(document.getElementById('m-b-p'));
+variantC(document.getElementById('m-c-d'), 'sleep');
+variantC(document.getElementById('m-c-p'), 'wardrobe');
+if (document.getElementById('m-r-d')) { variantA(document.getElementById('m-r-d'), null, true); variantA(document.getElementById('m-r-p'), null, true); }
+
+const links = [...document.querySelectorAll('nav.jump a')];
+const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section.band').forEach(s => io.observe(s));
+</script>

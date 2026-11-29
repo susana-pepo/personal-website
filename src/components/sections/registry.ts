@@ -3,6 +3,7 @@ import type { SectionId } from '../../content/types'
 
 const imports: Record<SectionId, () => Promise<{ default: ComponentType }>> = {
   work: () => import('./WorkSection'),
+  apps: () => import('./AppsSection'),
   about: () => import('./AboutSection'),
   experience: () => import('./ExperienceSection'),
   bookshelf: () => import('./BookshelfSection'),

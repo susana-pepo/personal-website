@@ -17,7 +17,7 @@ export const ROOM_FRAME = media.frame
 /** Playback speed of the room clip (1 = as rendered). */
 export const ROOM_PLAYBACK_RATE = media.playbackRate
 
-export type OverlayId = 'plant' | 'books' | 'piano' | 'vinyl' | 'lamp' | 'vase' | 'deskbooks' | 'laptop' | 'woman' | 'coffee' | 'cat'
+export type OverlayId = 'plant' | 'books' | 'piano' | 'vinyl' | 'lamp' | 'vase' | 'deskbooks' | 'laptop' | 'woman' | 'coffee' | 'phone' | 'cat'
 
 /** Halo images extend this many canvas pixels beyond each overlay (see scripts/build-glows.py). */
 export const HALO_MARGIN = 36
@@ -38,7 +38,7 @@ export interface Overlay {
   src: string
   /** Precomputed silhouette glow, drawn just behind the object. Only interactive section objects have one. */
   halo: string | null
-  /** Optional precomputed highlight (laptop screen, record and metal details), drawn on top. */
+  /** Optional precomputed highlight (laptop screen, record and metal details, the phone's screen awake), drawn on top. */
   sheen: string | null
   /** Glow settings; null for plain layers (woman, plant, desk books) and the cat. */
   glow: Glow | null
@@ -54,7 +54,7 @@ export interface Overlay {
   z: number
 }
 
-export const OVERLAY_IDS: readonly OverlayId[] = ['plant', 'books', 'piano', 'vinyl', 'lamp', 'vase', 'deskbooks', 'laptop', 'woman', 'coffee', 'cat']
+export const OVERLAY_IDS: readonly OverlayId[] = ['plant', 'books', 'piano', 'vinyl', 'lamp', 'vase', 'deskbooks', 'laptop', 'woman', 'coffee', 'phone', 'cat']
 
 type RawOverlay = (typeof overlays)[number] & { glow?: Glow; shadow?: Overlay['shadow']; hitFromY?: number }
 
@@ -65,7 +65,8 @@ export const OVERLAYS: readonly Overlay[] = (overlays as RawOverlay[]).map((raw)
     id: raw.id as OverlayId,
     src: raw.src,
     halo: 'glow' in raw ? `/media/scene/glow/${raw.id}-halo.webp` : null,
-    sheen: raw.id === 'laptop' || raw.id === 'vinyl' ? `/media/scene/glow/${raw.id}-sheen.webp` : null,
+    // The phone's sheen is its screen awake (scripts/build-phone.py), faded in on hover.
+    sheen: raw.id === 'laptop' || raw.id === 'vinyl' || raw.id === 'phone' ? `/media/scene/glow/${raw.id}-sheen.webp` : null,
     glow: 'glow' in raw ? (raw as { glow: Glow }).glow : null,
     shadow: 'shadow' in raw ? (raw as { shadow: Overlay['shadow'] }).shadow : null,
     hitFrom: raw.hitFromY ? (raw.hitFromY * raw.width) / iw : 0,

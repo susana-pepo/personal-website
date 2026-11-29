@@ -19,6 +19,20 @@ export function swipeDirection(to: SectionId): 1 | -1 | null {
   return s && s.to === to && performance.now() - s.at < 1000 ? s.dir : null
 }
 
+/**
+ * Things that keep every sideways gesture that starts on them, even at their ends: the record
+ * crate, and an app's screens (data-own-swipe). A swipe there never turns the section.
+ */
+const OWN_SWIPE = '.crate, [data-own-swipe]'
+
+/**
+ * Under a wheel: an app's screens count as a scroller that can always go both ways, so a sideways
+ * wheel there only slides them. (The crate keeps its own wheel handling, unchanged.)
+ */
+function ownSwipe(target: EventTarget | null): WheelInput['scroller'] {
+  return target instanceof Element && target.closest('[data-own-swipe]') ? { forward: true, back: true } : null
+}
+
 /** Something under the pointer that scrolls sideways itself (a shelf, the tab row), and which ways it can still go. */
 function sideScroller(target: EventTarget | null, stop: Element): WheelInput['scroller'] {
   let el = target instanceof Element ? target : null
@@ -146,8 +160,8 @@ export function usePanelGestures(
       }
       const f = event.touches[0]!
       const target = event.target instanceof Element ? event.target : null
-      // the record crate flips with a sideways drag of its own
-      const claimed = target?.closest('.crate') ? true : (sideScroller(target, dialog) ?? false)
+      // the record crate flips with a sideways drag of its own, and an app's screens slide with theirs
+      const claimed = target?.closest(OWN_SWIPE) ? true : (sideScroller(target, dialog) ?? false)
       touch.start({ t: event.timeStamp, x: f.clientX, y: f.clientY, width: window.innerWidth, claimed })
     }
     const onTouchMove = (event: TouchEvent) => {
@@ -192,7 +206,7 @@ export function usePanelGestures(
         ctrlHeld,
         shift: event.shiftKey,
         // anywhere on the site counts: over the dimmed room, it's the panel's page that's read
-        scroller: overRoom ? null : sideScroller(event.target, dialog),
+        scroller: overRoom ? null : ownSwipe(event.target) ?? sideScroller(event.target, dialog),
         atTop: atTop(overRoom ? dialog.querySelector('.panel__body') : event.target, dialog),
       })
       if (out.prevent && event.cancelable) event.preventDefault()

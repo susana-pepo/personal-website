@@ -1,0 +1,360 @@
+/*
+ * My apps: a store-like grid of icons, and one app's page in its place (AppsSection, AppPage).
+ * Never cards and never ruled: the tiles are set apart by space alone. The
+ * one accent stays where it always is (focus, link underlines); each app's own colours live only
+ * inside its icon and its screens.
+ */
+
+/* ── The grid: the icons lead, the words stay light ── */
+.apps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apps__list[hidden] {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .apps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-sm);
+  }
+}
+
+.apps__open {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.apps__open:focus-visible {
+  outline: 2px solid var(--spot-ink);
+  outline-offset: 6px;
+}
+
+/* As big as the cell allows, up to 7rem: the icon is the tile. */
+.apps__open .app-icon {
+  width: min(100%, 7rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-2xs);
+  box-shadow:
+    0 0 0 1px oklch(0.93 0.012 80 / 0.08),
+    0 16px 30px -18px oklch(0.1 0.01 45 / 0.85);
+  transition:
+    transform var(--dur-soft) var(--ease-out),
+    box-shadow var(--dur-soft) var(--ease-out);
+}
+
+.apps__name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.apps__tagline {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apps__open:hover .app-icon {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 1px oklch(0.93 0.012 80 / 0.12),
+      0 22px 34px -18px oklch(0.1 0.01 45 / 0.9);
+  }
+}
+
+.apps__open:active .app-icon {
+  transform: scale(0.97);
+}
+
+/* ── An app's icon: the store's rounded square ── */
+.app-icon {
+  display: block;
+  flex: none;
+  width: var(--icon-size, 3.5rem);
+  height: var(--icon-size, 3.5rem);
+  overflow: hidden;
+  border-radius: 22.5%;
+  box-shadow:
+    0 0 0 1px oklch(0.93 0.012 80 / 0.08),
+    0 6px 14px -8px oklch(0.1 0.01 45 / 0.7);
+}
+
+.app-icon svg,
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── One app's page ── */
+.app-page {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.app-page__back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  margin: calc(var(--space-md) * -0.5) 0 calc(var(--space-md) * -0.5) -0.35rem;
+  padding: 0 0.5rem 0 0.35rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur-quick) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-page__back svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-page__back:hover {
+    color: var(--ink);
+  }
+}
+
+.app-page__back:focus-visible {
+  outline: 2px solid var(--spot-ink);
+  outline-offset: 0;
+}
+
+.app-page__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.app-page__name h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.app-page__name h3:focus {
+  outline: none;
+}
+
+.app-page__facts {
+  margin: 0.3rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.app-page__story {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.app-page__story p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.app-page__story .app-page__problem {
+  color: var(--ink);
+}
+
+.app-page__dev {
+  margin: 0;
+  padding: var(--space-sm);
+  border: 1px dashed var(--spot-ink);
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+/* ── The screens ── */
+.app-slider {
+  --slide-h: clamp(16rem, 44vh, 25rem);
+  position: relative;
+  min-width: 0;
+}
+
+.app-slider__track {
+  position: relative;
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 2px 0 6px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 14px;
+}
+
+.app-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.app-slider__track:focus-visible {
+  outline: 2px solid var(--spot-ink);
+  outline-offset: 3px;
+}
+
+.app-slider__slide {
+  flex: none;
+  aspect-ratio: var(--ar);
+  scroll-snap-align: start;
+}
+
+.app-slider__slide[data-shape='tall'] {
+  height: var(--slide-h);
+}
+
+.app-slider__slide[data-shape='wide'] {
+  width: 88%;
+}
+
+.app-slider__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--card-shade);
+  box-shadow:
+    0 0 0 1px oklch(0.93 0.012 80 / 0.08),
+    0 12px 24px -16px oklch(0.1 0.01 45 / 0.8);
+}
+
+.app-slider__go {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-slider__go {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: oklch(0.17 0.01 50 / 0.8);
+    box-shadow: 0 0 0 1px oklch(0.93 0.012 80 / 0.16);
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--dur-soft) var(--ease-out), transform var(--dur-quick) var(--ease-out);
+  }
+
+  .app-slider__go svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .app-slider__go[data-dir='back'] {
+    left: var(--space-2xs);
+  }
+
+  .app-slider__go[data-dir='next'] {
+    right: var(--space-2xs);
+  }
+
+  .app-slider:hover .app-slider__go,
+  .app-slider__go:focus-visible {
+    opacity: 1;
+  }
+
+  .app-slider__go:active {
+    transform: scale(0.94);
+  }
+
+  .app-slider__go:focus-visible {
+    outline: 2px solid var(--spot-ink);
+    outline-offset: 2px;
+  }
+
+  .app-slider .app-slider__go[disabled],
+  .app-slider[data-still] .app-slider__go {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .app-slider {
+    --slide-h: clamp(15rem, 50vh, 24rem);
+  }
+
+  .app-slider__slide[data-shape='wide'] {
+    width: 92%;
+  }
+}
+
+/* ── Between the list and a page: the page rises in, the list fades back ── */
+.apps[data-moved] .app-page {
+  animation: apps-in var(--dur-panel) var(--ease-out) both;
+}
+
+.apps[data-moved][data-view='list'] > * {
+  animation: apps-fade var(--dur-soft) var(--ease-out) both;
+}
+
+@keyframes apps-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes apps-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps[data-moved] .app-page {
+    animation-name: apps-fade;
+  }
+}

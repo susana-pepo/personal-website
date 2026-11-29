@@ -14,6 +14,7 @@ const NAMES: Record<OverlayId, string> = {
   laptop: 'Laptop',
   woman: 'Woman',
   coffee: 'Coffee',
+  phone: 'Phone',
   cat: 'Cat',
 }
 

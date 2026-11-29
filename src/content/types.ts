@@ -3,7 +3,7 @@
  * typed by these interfaces, so copy can be edited without touching components.
  */
 
-export const SECTION_IDS = ['about', 'work', 'experience', 'bookshelf', 'music', 'contact'] as const
+export const SECTION_IDS = ['about', 'work', 'apps', 'experience', 'bookshelf', 'music', 'contact'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 export function isSectionId(value: string): value is SectionId {
@@ -236,6 +236,43 @@ export interface ContactContent {
   location?: string
 }
 
+/** The drawn glyph an app's icon falls back to until its own launcher icon is in (see sections/apps/AppIcon). */
+export type AppIconKind = 'sleep' | 'cycle' | 'wardrobe' | 'almanac' | 'plan' | 'habits'
+
+/** One screen in an app's slider: a still, or a short muted clip with its first frame as the poster. */
+export interface AppScreen {
+  /** The still (or the clip's poster), e.g. '/media/apps/sleep/01.webp'. */
+  src: string
+  /** One plain sentence: what the screen shows. */
+  alt: string
+  /** Its real pixel size, so the slider holds its place before it loads. */
+  width: number
+  height: number
+  /** Optional short clip shown in place of the still (muted, looped; never with reduced motion). */
+  video?: { mp4?: string; webm?: string }
+}
+
+/** One of my apps, as a store row and its page. */
+export interface AppEntry {
+  id: string
+  title: string
+  /** A few words under the icon in the grid, as a store's subtitle: what it is for. */
+  tagline: string
+  /** The problem, in one sentence: the page's first paragraph. */
+  problem: string
+  /** What I built, in two or three sentences: the page's second paragraph. */
+  did: string
+  /** One quiet line of facts under the name, e.g. 'Android widget · Kotlin, Compose, Glance · On my phone'. */
+  facts: string
+  icon: AppIconKind
+  /** Optional: the app's own launcher icon as an SVG, which replaces the drawn glyph. */
+  iconSrc?: string
+  /** In slider order. Empty: the slider is left out on the live site. */
+  screens: AppScreen[]
+  /** Optional link under the story: only public things, or 'contact' for the Contact page. */
+  link?: { label: string; href: string }
+}
+
 export interface SiteContent {
   profile: Profile
   sections: Record<SectionId, SectionMeta>
@@ -289,8 +326,17 @@ export interface SiteContent {
     closing: string
   }
   contact: ContactContent
+  /** My apps: a store-like list; choosing one opens its page (slider, then the problem and what I did). */
+  apps: {
+    intro: string
+    /** The list's accessible name. */
+    label: string
+    /** The way back from an app's page to the list, e.g. 'My apps'. */
+    backLabel: string
+    items: AppEntry[]
+  }
   /** Small tooltips on the transparent objects (shown after a short hover, or on focus). */
-  objectTooltips: { vinyl: string; books: string; laptop: string; deskbooks: string; woman: string; coffee: string }
+  objectTooltips: { vinyl: string; books: string; laptop: string; deskbooks: string; woman: string; coffee: string; phone: string }
   /**
    * What Susana says, above her like her greeting: an invitation that floats up on its own just
    * behind the greeting (a second line beneath it), then, each time she's hovered, a line about one thing in the room the
