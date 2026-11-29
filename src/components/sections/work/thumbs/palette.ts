@@ -22,9 +22,15 @@ export const P = {
 export const GROUND = {
   keys: 'oklch(0.4 0.042 190)',
   guide: 'oklch(0.79 0.08 78)',
-  ledger: 'oklch(0.48 0.042 262)',
   plan: 'oklch(0.44 0.058 50)',
-  network: 'oklch(0.68 0.055 30)',
+  /* Putty, a light warm stone no other drawing uses. */
+  covers: 'oklch(0.77 0.03 68)',
+  /* The piano's rosewood top, on which the tablet lies. */
+  sphere: 'oklch(0.44 0.058 50)',
+  /* Sage, a ground no other drawing uses. */
+  musicbox: 'oklch(0.66 0.042 140)',
+  record: 'oklch(0.48 0.042 262)',
+  leaflet: 'oklch(0.68 0.055 30)',
 } as const satisfies Record<WorkThumbKind, string>
 
 export type ThumbKind = WorkThumbKind

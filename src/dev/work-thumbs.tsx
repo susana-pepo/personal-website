@@ -21,42 +21,63 @@ interface Sample {
   area: string
 }
 
-/* Draft captions. Sources: the old portfolio, the vault's Evidence Bank, each app's README, content.ts. */
+/* Captions from content.ts. */
 const SAMPLES: Sample[] = [
+  {
+    kind: 'musicbox',
+    title: 'Improving the learning journey for beginners',
+    line: 'Smoother first steps, and the numbers to prove it.',
+    status: 'Shipped',
+    area: 'Work',
+  },
+  {
+    kind: 'sphere',
+    title: 'Piano Sphere launch catalogue',
+    line: 'Our repertoire, ready for Roland piano owners.',
+    status: 'Launched',
+    area: 'Work',
+  },
+  {
+    kind: 'covers',
+    title: 'Growing the song catalogue',
+    line: 'A big target, shipped one sprint at a time.',
+    status: 'Shipped',
+    area: 'Work',
+  },
   {
     kind: 'keys',
     title: 'Interactive chord builder',
     line: 'A concept-heavy topic turned into something learners can inspect and play.',
     status: 'Live',
-    area: 'Notation and interactive learning',
+    area: 'Work',
+  },
+  {
+    kind: 'record',
+    title: 'Song clearance tool',
+    line: 'Less detective work behind every new song.',
+    status: 'Internal tool',
+    area: 'Work',
+  },
+  {
+    kind: 'leaflet',
+    title: 'Music Licensing Intelligence',
+    line: 'Making sense of who owns what, where and when.',
+    status: 'Personal project',
+    area: 'Work',
   },
   {
     kind: 'guide',
     title: 'PM frameworks guidebook',
     line: 'A hands-on field guide to product frameworks, for people who learn by doing.',
     status: 'Live',
-    area: 'Product discovery and engagement',
-  },
-  {
-    kind: 'ledger',
-    title: 'Licensing engine',
-    line: 'Rights clearance for a song catalogue, with the business rules kept as data.',
-    status: 'Internal, described only',
-    area: 'Music rights and licensing',
+    area: 'Apps, later',
   },
   {
     kind: 'plan',
     title: 'Apartment studio',
     line: 'Furnishing a new home at exact scale, in a 2D plan and a 3D walk-through.',
     status: 'Personal',
-    area: 'Off the map',
-  },
-  {
-    kind: 'network',
-    title: 'Rights Intelligence',
-    line: 'Tooling for work identification, ownership and contract coverage.',
-    status: 'In progress',
-    area: 'Off the map',
+    area: 'Apps, later',
   },
 ]
 
@@ -89,7 +110,7 @@ function Sheet() {
         <p className="sheet__eyebrow">Development preview, not on the site</p>
         <h1>Work thumbnails</h1>
         <p>
-          Five drawings in the room's colours. Hover or focus one to see its motion, or play them all. The captions are
+          Eight drawings in the room's colours. Hover or focus one to see its motion, or play them all. The captions are
           drafts from existing sources, here only to judge the drawings in context.
         </p>
         <button type="button" className="text-link sheet__play" onClick={replay}>

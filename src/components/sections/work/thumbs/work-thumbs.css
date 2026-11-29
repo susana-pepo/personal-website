@@ -19,8 +19,31 @@
 .wthumb .wt-tab,
 .wthumb .wt-bar,
 .wthumb .wt-bed,
-.wthumb .wt-sofa {
+.wthumb .wt-sofa,
+.wthumb .wt-covers,
+.wthumb .wt-sticker,
+.wthumb .wt-fold {
   transform-box: fill-box;
+}
+
+.wthumb .wt-sticker {
+  transform-origin: center;
+}
+
+/* A fold opens from its left edge, where it is joined to the panel before it. */
+.wthumb .wt-fold {
+  transform-origin: 0 50%;
+}
+
+/* The strip feeds round the centre of its arc; the crank turns about its hub. */
+.wthumb .wt-feed {
+  transform-box: view-box;
+  transform-origin: 160px 560px;
+}
+
+.wthumb .wt-crank {
+  transform-box: view-box;
+  transform-origin: 137.5px 88.5px;
 }
 
 .wthumb .wt-note {
@@ -37,7 +60,7 @@
   transform-origin: 0 50%;
 }
 
-.wthumb .wt-check {
+.wthumb .wt-tick {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
@@ -75,12 +98,6 @@
     animation: wt-grow 620ms var(--ease-out, ease-out) 120ms both;
   }
 
-  /* Licensing engine: each work is cleared in turn. */
-  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-check {
-    animation: wt-draw 360ms var(--ease-out, ease-out) both;
-    animation-delay: calc(var(--i) * 90ms);
-  }
-
   /* Apartment studio: the bed and sofa slide into place. */
   :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-bed {
     animation: wt-place-x 560ms var(--ease-out, ease-out) both;
@@ -90,14 +107,40 @@
     animation: wt-place-y 560ms var(--ease-out, ease-out) 90ms both;
   }
 
-  /* Rights intelligence: the pencil lines are drawn, the ring goes round. */
-  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-edge {
-    animation: wt-dash 700ms var(--ease-out, ease-out) both;
-    animation-delay: calc(var(--i) * 50ms);
+  /* Song catalogue: six new covers slide out from under the first six, and the grid doubles. */
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-album {
+    animation: wt-album 520ms var(--ease-out, ease-out) both;
+    animation-delay: calc(var(--i) * 60ms);
   }
 
-  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-ring {
-    animation: wt-ring 900ms var(--ease-out, ease-out) both;
+  /* Piano Sphere: the song covers drop in, row by row, until the catalogue is full. */
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-covers {
+    animation: wt-drop 420ms var(--ease-out, ease-out) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  /* Beginner journey: the crank turns once while the strip feeds in, splice and all. */
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-feed {
+    animation: wt-feed 900ms var(--ease-out, ease-out) both;
+  }
+
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-crank {
+    animation: wt-crank 900ms var(--ease-out, ease-out) both;
+  }
+
+  /* Song clearance: the sticker is pressed on, then its tick is drawn. */
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-sticker {
+    animation: wt-press 380ms var(--ease-out, ease-out) both;
+  }
+
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-tick {
+    animation: wt-draw 320ms var(--ease-out, ease-out) 260ms both;
+  }
+
+  /* Music Licensing Intelligence: the folds open out from the answer, one after another. */
+  :is(.wtile:hover, .wtile:focus-within, .wtile[data-play]) .wt-fold {
+    animation: wt-unfold 460ms var(--ease-out, ease-out) both;
+    animation-delay: calc((var(--i) - 1) * 110ms);
   }
 }
 
@@ -145,14 +188,43 @@
   }
 }
 
-@keyframes wt-dash {
+@keyframes wt-album {
   from {
-    stroke-dashoffset: 30;
+    transform: translateX(var(--dx));
   }
 }
 
-@keyframes wt-ring {
+@keyframes wt-drop {
   from {
-    stroke-dasharray: 0 1;
+    transform: translateY(-6px);
+    opacity: 0.35;
+  }
+}
+
+/* The splice comes in from beyond the left edge to where it rests. */
+@keyframes wt-feed {
+  from {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes wt-crank {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes wt-press {
+  0% {
+    transform: translate(2px, -3px) scale(1.14);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes wt-unfold {
+  from {
+    transform: translateX(calc(var(--i) * -16px)) scaleX(0.7);
   }
 }

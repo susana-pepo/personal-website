@@ -67,7 +67,7 @@ export interface WorkMap {
 }
 
 /** The drawing that stands for a project in the Work grid (see sections/work/thumbs). */
-export type WorkThumbKind = 'keys' | 'guide' | 'ledger' | 'plan' | 'network'
+export type WorkThumbKind = 'keys' | 'guide' | 'plan' | 'covers' | 'sphere' | 'musicbox' | 'record' | 'leaflet'
 
 /** Something Susana has made, shown as a drawn tile in the Work grid. */
 export interface WorkProject {
