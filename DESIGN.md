@@ -105,7 +105,12 @@ bold or an italic.
   | Lede | Geist 400, `--ink` | 19px, line-height 1.5, 40ch | `--text-lede` |
   | Item title (a project, a company, a role, a record, a book) | Geist 500 | 18px, line-height 1.3 | `--text-item` |
   | Body | Geist 400, `--ink-2` | 17px, line-height 1.6 | `--text-body` |
+  | Small content (topics, a role's points, book notes, text links) | Geist 400 | 15px, line-height 1.6 | `--text-note` |
   | Meta, captions | Geist 400, `--ink-3` | 14px | `--text-sm` |
+
+  Every item title in the sans at 500 shares one tracking, `--track-item` (−0.005em). Sizes,
+  tracking and spacing are written as tokens; a literal is left only where it is optical (a
+  baseline match, a drawn object's margin).
 
   A part's heading is the serif at 20px, not the body's 17px, because the serif's lowercase is
   shorter: at 20px it reads the same size as the body and is set apart by its face alone. (Neither
@@ -113,13 +118,31 @@ bold or an italic.
   available at body size.) Item titles stay below the part heading over them in voice, not size.
 - **Rhythm in the panel:** 32px from the page title to the page; `--rhythm-group` (2.5rem)
   between a page's groups (closer than the page's 3rem padding, so a small heading stays with
-  what it heads); a heading sits 4–8px above its own content. Experience's two piles sit
-  `--rhythm-group × 1.25` apart.
-- **Floors:** body 17px; panel tabs 15px; metadata at least 14px inside panels. Reading text is
-  capped at 58–62ch.
+  what it heads); a heading sits 4–8px above its own content, and never further from it than
+  from the block above. Where a drawn object keeps empty headroom (a crate's peeking record),
+  that headroom counts as part of the heading's gap. Experience's two piles sit
+  `--rhythm-group × 1.25` apart; stacked on phones and tablets, a company sits about 28px over
+  its own books. Beside its books on desktop, a company's years and place take a line each
+  (no dot left hanging).
+- **One sheet on desktop:** About, Experience, the Bookshelf and Music are read without
+  scrolling on desktop (over 1024px). The sheet beside the room is as tall as the room allows,
+  so these pages follow its height. Music fits by sizing its sleeves (`fitSleeve`). The other
+  three use one measure, `--sheet-dip` (how far the sheet sits under 720px, 0 to 120px, read
+  from the scrolling body as a size container): at 720px or more they are set exactly as on
+  any other page; below it every step eases down together, in proportion, to a compact value
+  at 600px: space over the title 48→32, title to page 32→20, between groups 40→24, About's
+  parts 32→16, paragraphs 16→12, body/lede 17/19→16/18px, reading line height 1.6/1.5→1.5/1.45,
+  About's print 136→104px, and Experience's books scale with the sheet (always beside their
+  company on desktop, never stacked). The foot gives way first (48→8px), since under a page
+  that fits it holds nothing. No breakpoint jump, no step under its floor: a sheet under 600px
+  (a window under about 810px tall) scrolls rather than shrink the reading text further. Checked
+  at 1280×800, 1440×900, 1470×830, 1536×864 and 1920×1080. Rules in `panel-sections.css`.
+- **Floors:** body 17px (16px on a compact desktop sheet, above); panel tabs 15px; metadata at
+  least 14px inside panels. Reading text is capped at 58–62ch.
 - **General scale** (outside the panel too): 0.75 / 0.875 / 1.125 / clamp(1.3→1.55) /
   clamp(1.9→2.6) / clamp(2.8→4.6) rem.
-- **No italics anywhere** (Geist Serif has none). Sentence case.
+- **No italics, with one exception:** a book's note on the Bookshelf, her own words, is set in
+  Geist Italic (`Geist-Italic.woff2`, 400 only). Geist Serif has no italic. Sentence case.
 - **Banned:** uppercase tracked labels, condensed or wide display grotesks, monospace as
   decoration, Inter, any third font family. Self-hosted fonts only; no third-party requests.
   One existing exception, not changed: the masthead's disciplines line ("Product, Music &
@@ -302,7 +325,11 @@ bold or an italic.
   `content.ts`, labelled "On the turntable". "On my shelf of records" and "On my podcast shelf"
   are sleeves standing on a walnut board, flipped through with the pointer, a finger or the
   arrow keys; choosing one takes it out to the desk below with its notes and an opt-in Spotify
-  player. Podcasts come out as a cover only, with no record. Only the sleeve pointed at is
+  player. Podcasts come out as a cover only, with no record. One crate geometry at every size:
+  the crate is 1.12 sleeves tall (`CRATE_HEIGHT_RATIO`), its heading 1rem over it (0.75rem on
+  desktop), and the hovered record peeks into that headroom and gap, never onto the heading.
+  The folded desk takes no space; blocks are `--rhythm-group` apart (2rem on desktop, where the
+  page fits the sheet without scrolling). Only the sleeve pointed at is
   named, and on the podcast shelf its kind is not repeated ("Podcast" is never shown as a label).
 - **Things I've built (Work): her tablet.** A tablet in landscape, drawn front-on in CSS (no
   photo): a thin matte champagne aluminium edge with a highlight on its right side (the lamp is

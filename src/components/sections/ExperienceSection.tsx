@@ -131,8 +131,9 @@ export default function ExperienceSection() {
             lead={
               <div className="cv-company">
                 <p className="cv-company__when">
-                  {keepTogether(yearsOf(employer.period))} ·{" "}
-                  {keepTogether(employer.location)}
+                  <span>{keepTogether(yearsOf(employer.period))}</span>
+                  <span className="cv-company__sep"> · </span>
+                  <span>{keepTogether(employer.location)}</span>
                 </p>
                 <h3 id={headingId} className="cv-company__name">
                   {employer.name}

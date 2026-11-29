@@ -147,6 +147,63 @@
   gap: var(--rhythm-group);
 }
 
+/*
+ * One sheet on desktop. About, Experience and the Bookshelf are read without scrolling: the
+ * sheet beside the room is as tall as the room allows, and these pages follow its height.
+ * At 720px of sheet or more they are set exactly as everywhere else; below it, each step of
+ * the page eases down together, in proportion, to its compact value at 600px:
+ *
+ *   space over the title   48 → 32      a part's gap (About)       32 → 16
+ *   space at the foot      48 → 8*      paragraphs                 16 → 12
+ *   title to page          32 → 20      body / lede              17/19 → 16/18
+ *   between groups         40 → 24      reading line height    1.6/1.5 → 1.5/1.45
+ *   About's print         136 → 104     Experience's books     scale with the sheet
+ *
+ * (*the foot gives way first, by about 65px under 720: under a page that fits, it holds nothing.)
+ * One measure drives all of it, --sheet-dip: how far the sheet sits under 720px (0 to 120px),
+ * read in container units from the scrolling body. Nothing jumps at a breakpoint and no step
+ * goes under its floor; a sheet shorter than 600px (a window under about 810px tall) scrolls rather than shrink the reading
+ * text further. Music fits its sheet its own way (its sleeves, MusicSection.tsx); Work's
+ * tablet and Contact's note fit as they are.
+ */
+@media (min-width: 1025px) {
+  .panel__body {
+    container: sheet / size;
+  }
+
+  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"]) {
+    --sheet-dip: clamp(0px, 720px - 100cqh, 120px);
+    --rhythm-section: calc(3rem - var(--sheet-dip) * 0.1333);
+    --rhythm-group: calc(2.5rem - var(--sheet-dip) * 0.1333);
+    --fit-title-gap: calc(2rem - var(--sheet-dip) * 0.1);
+    --fit-part-gap: calc(2rem - var(--sheet-dip) * 0.1333);
+    --fit-para-gap: calc(1rem - var(--sheet-dip) * 0.0333);
+    --text-body: calc(1.0625rem - var(--sheet-dip) * 0.00833);
+    --text-lede: calc(1.1875rem - var(--sheet-dip) * 0.00833);
+    /* the foot gives way first: what is left under a page that fits needs no 48px */
+    padding-bottom: calc(clamp(0.5rem, 3rem - var(--sheet-dip) * 0.6, 3rem) + env(safe-area-inset-bottom));
+  }
+
+  /* The reading lines close up a little with the sheet: 1.6 → 1.5 for the body, 1.5 → 1.45
+     for the lede (as lengths, so the step stays in proportion to the type). */
+  .panel__page:is([data-section="about"], [data-section="experience"]) :is(.prose, .about-closing) {
+    line-height: calc(var(--text-body) * 1.6 - var(--sheet-dip) * 0.0133);
+  }
+
+  .panel__page:is([data-section="about"], [data-section="experience"]) :is(.lede, .about-intro) {
+    line-height: calc(var(--text-lede) * 1.5 - var(--sheet-dip) * 0.0075);
+  }
+
+  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"])
+    > .panel__header {
+    margin-bottom: var(--fit-title-gap);
+  }
+
+  .panel__page:is([data-section="about"], [data-section="experience"]) .prose {
+    gap: var(--fit-para-gap);
+  }
+}
+
 /* The lede: one step over the body, in the brighter ink. */
 .section--folio .lede {
   max-width: 40ch;
@@ -170,7 +227,7 @@
 
 .section--folio .topics {
   gap: 0;
-  font-size: 0.9375rem;
+  font-size: var(--text-note);
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -262,6 +319,16 @@
   }
 }
 
+@media (min-width: 1025px) {
+  .panel__page[data-section="about"] > .section > :not(.about-intro) {
+    margin-top: var(--fit-part-gap);
+  }
+
+  .panel__page[data-section="about"] .about-print {
+    width: calc(8.5rem - var(--sheet-dip) * 0.2667);
+  }
+}
+
 /* The lead in the serif, as the page's own voice; the body stays in the sans. */
 .section--folio .about-intro {
   max-width: 40ch;
@@ -337,7 +404,7 @@
   max-width: 60ch;
   padding-top: var(--space-xs);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--ink-3);
   text-wrap: pretty;
@@ -346,7 +413,7 @@
 .reach__pending {
   max-width: 44ch;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -394,13 +461,19 @@
    about 1500px wide, and that is not a phone: desktop has its own layout below. */
 @media (max-width: 1024px) {
   @container (max-width: 34rem) {
+    /* Stacked, the company sits close over its own books (about 28px with the name's foot),
+       well inside the space between one company and the next. */
     .cv-pile--beside {
       grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-md);
+      row-gap: var(--space-sm);
     }
 
     .cv-pile--beside .xp-desk {
       justify-self: start;
+    }
+
+    .cv-desk .cv-pile--beside .xp-desk {
+      margin-top: 0;
     }
 
     /* The stacked grid's row gap already sits above the page; this keeps the
@@ -472,7 +545,7 @@
   font-weight: 500;
   font-size: var(--text-item);
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--track-item);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -504,16 +577,23 @@
 
   .cv-pile--small .xp-pile,
   .cv-pile--small .xp-desk__board {
-    --u: 1.15px;
+    --u: calc(1.15px - var(--sheet-dip, 0px) * 0.0017);
   }
 
   .cv-desk .cv-page {
     margin-top: var(--space-lg);
   }
 
-  /* Years and place break only at the dot. */
-  .cv-pile--beside .cv-company__when {
-    text-wrap: balance;
+  /* Beside its books the company's column is narrow: years and place take a line each, with
+     no dot left hanging at the end of the first. */
+  @container (min-width: 26rem) {
+    .cv-pile--beside .cv-company__when > span:not(.cv-company__sep) {
+      display: block;
+    }
+
+    .cv-pile--beside .cv-company__sep {
+      display: none;
+    }
   }
 
   /* The CV: a smaller print, its words level with its middle rather than its foot. */
@@ -526,7 +606,7 @@
     width: 6.5rem;
   }
 
-  @container (min-width: 31rem) {
+  @container (min-width: 26rem) {
     .cv-pile--beside,
     .cv-pile--small {
       display: grid;
@@ -539,8 +619,9 @@
     .cv-pile--beside .xp-pile,
     .cv-pile--beside .xp-desk__board {
       /* A pile is about 277 units wide; the name and dates keep about 9.5rem, and the gap
-         takes 2rem. (The chosen book slides out into the panel's margin.) */
-      --u: clamp(1.08px, calc((100cqi - 11.5rem) / 277), 1.45px);
+         takes 2rem. (The chosen book slides out into the panel's margin.) On a short sheet the
+         books also come down with its height, so the page stays one sheet. */
+      --u: clamp(0.95px, min((100cqi - 11.5rem) / 277, 1.45px - var(--sheet-dip) * 0.0033), 1.45px);
     }
 
     .cv-pile--beside .xp-desk,
@@ -586,10 +667,11 @@
   }
 
   /*
-   * A narrower column (windows under about 1365px): the company reads across the top, the
-   * role books below it, and the supporting pile keeps its heading above it.
+   * A column too narrow for the books beside the words (narrower than any desktop sheet today):
+   * the company reads across the top, the role books below it, and the supporting pile keeps its
+   * heading above it.
    */
-  @container (max-width: 30.999rem) {
+  @container (max-width: 25.999rem) {
     .cv-pile--beside {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -755,7 +837,7 @@
   font-weight: 500;
   font-size: var(--text-item);
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--track-item);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -792,14 +874,14 @@
   list-style: none;
   font-family: var(--font-sans);
   /* The small content size, as Work's lines and the book notes. */
-  font-size: 0.9375rem;
+  font-size: var(--text-note);
   line-height: 1.6;
   color: var(--ink-2);
 }
 
 .cv-points li {
   position: relative;
-  padding-left: 1.1em;
+  padding-left: 1.125em;
   text-wrap: pretty;
 }
 

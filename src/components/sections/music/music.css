@@ -133,10 +133,15 @@
   }
 }
 
+/* The page's blocks sit a group apart, as on the other pages (desktop tightens it below). */
+.music {
+  gap: var(--rhythm-group);
+}
+
 /* ════════ 1. The deck: "What I'm listening to" ════════ */
 .deck {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--space-sm);
 }
 
 .deck__track {
@@ -262,7 +267,7 @@
 .deck__status {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.5em;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   color: var(--ink-3);
@@ -282,12 +287,12 @@
 
 .deck__title {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: var(--space-3xs);
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--text-item);
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--track-item);
   text-wrap: balance;
 }
 
@@ -300,7 +305,7 @@
 
 .deck__artist {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: var(--space-3xs);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   color: var(--ink-2);
@@ -309,7 +314,7 @@
 
 .deck__open {
   display: block;
-  margin-top: 0.55rem;
+  margin-top: var(--space-2xs);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   color: var(--ink-3);
@@ -330,14 +335,22 @@
   position: relative; /* the flying sleeve is positioned against this */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  /* No gap: the folded desk takes no space, and opens with its own. The heading keeps 1rem over
+     its crate by margin, and the crate only the headroom its peeking record needs, so a heading
+     stays with its own sleeves rather than the block above. */
+  gap: 0;
   container-type: inline-size;
+}
+
+.crate-section > .music-head {
+  margin-bottom: var(--space-sm);
 }
 
 .crate {
   --s: 8.25rem; /* sleeve size */
   position: relative;
-  height: calc(var(--s) * 1.34);
+  /* CRATE_HEIGHT_RATIO in crate.ts: the sleeve and a little headroom for its record */
+  height: calc(var(--s) * 1.12);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -372,7 +385,7 @@
   left: 0;
   bottom: 0;
   width: var(--s);
-  height: calc(var(--s) * 1.34);
+  height: calc(var(--s) * 1.12);
   transform: translateX(var(--x, 0px));
   transition: transform var(--dur-flip) var(--ease-out);
 }
@@ -452,7 +465,8 @@
   transition: transform var(--dur-flip) var(--ease-out);
 }
 
-/* Hover or focus: the sleeve rises a little and its record peeks out of the top. */
+/* Hover or focus: the sleeve rises a little and its record peeks out of the top, into the
+   headroom (0.12) and the 1rem under the heading, never onto it. */
 .crate > li[data-active] .sleeve__face {
   transform: translateY(-0.5rem);
   box-shadow:
@@ -462,7 +476,7 @@
 }
 
 .crate > li[data-active] .sleeve__disc {
-  transform: translateY(calc(var(--s) * -0.3));
+  transform: translateY(calc(var(--s) * -0.24));
 }
 
 .sleeve:focus-visible .sleeve__face {
@@ -502,7 +516,7 @@
   align-items: baseline;
   gap: var(--space-2xs);
   min-height: 1.5rem;
-  margin-top: 0.4rem;
+  margin-top: var(--space-2xs);
   overflow: hidden;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -772,18 +786,18 @@
 }
 
 .desk__title {
-  margin-top: 0.3rem;
+  margin-top: var(--space-3xs);
   font-family: var(--font-sans);
   font-weight: 500;
   /* an item title, at the item size under the serif section title */
   font-size: var(--text-item);
   line-height: 1.3;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--track-item);
   text-wrap: balance;
 }
 
 .desk__artist {
-  margin-top: 0.25rem;
+  margin-top: var(--space-3xs);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   color: var(--ink-2);
@@ -791,7 +805,7 @@
 
 .desk__note {
   max-width: 34ch;
-  margin-top: 0.9rem;
+  margin-top: var(--space-sm);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.5;
@@ -800,9 +814,9 @@
 .desk__facts {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.3rem var(--space-sm);
+  gap: var(--space-3xs) var(--space-sm);
   margin: var(--space-sm) 0 0;
-  padding-top: 0.8rem;
+  padding-top: var(--space-xs);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
 }
@@ -817,7 +831,7 @@
 }
 
 .desk__num {
-  margin-right: 0.35em;
+  margin-right: 0.375em;
   font-variant-numeric: tabular-nums;
   color: var(--spot-ink);
 }
@@ -826,8 +840,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.25rem;
-  margin-top: 1.25rem;
+  gap: var(--space-2xs) var(--space-md);
+  margin-top: var(--space-md);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
 }
@@ -835,7 +849,7 @@
 .desk__play {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--space-2xs);
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -985,8 +999,9 @@
 /* ════════ Desktop ════════ */
 /*
  * The panel floats beside the room, about as tall as it, and the Music page fits it without
- * scrolling, so it is a little tighter than the other pages: 1.5rem between its blocks and at
- * its foot instead of 2rem and 3rem. The sleeves take the height the rest of the page leaves
+ * scrolling, so it is a little tighter than the other pages: 2rem between its blocks and 1.5rem
+ * at its foot instead of 2.5rem and 3rem. A shelf's heading keeps 0.75rem over its crate, so
+ * it reads with its own sleeves, not the block above. The sleeves take the height the rest of the page leaves
  * (--fit-s, measured in MusicSection.tsx), up to their full size and never under 4.5rem, and
  * the sleeve pointed at is named on its shelf's heading row, not on a line of its own beneath.
  * Each crate keeps only the headroom its peeking record needs: it peeks a little less far,
@@ -994,7 +1009,7 @@
  */
 @media (min-width: 1025px) {
   .music {
-    gap: 1.5rem;
+    gap: var(--space-lg);
   }
 
   .panel__page:has(> .section.music) {
@@ -1003,7 +1018,7 @@
 
   /* Heading and the name of the sleeve pointed at share a row, on one baseline; the crate runs
      the full width beneath; the desk opens under it. No gap before the folded desk: the heading
-     keeps its 1rem by margin, and the desk brings its own space when it opens. */
+     keeps its 0.75rem by margin, and the desk brings its own space when it opens. */
   .crate-section {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--space-md);
@@ -1018,7 +1033,7 @@
     grid-column: 1;
     grid-row: 1;
     align-self: baseline;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-xs);
   }
 
   .crate__caption {
@@ -1034,19 +1049,14 @@
     grid-column: 1 / -1;
     grid-row: 2;
     --s: max(4.5rem, min(8.25rem, 26cqi, var(--fit-s, 8.25rem)));
-    /* CRATE_HEIGHT_RATIO in crate.ts */
-    height: calc(var(--s) * 1.12);
     /* the board hangs 6px under the crate */
     margin-bottom: 6px;
   }
 
-  .crate > li {
-    height: calc(var(--s) * 1.12);
-  }
-
-  /* headroom (0.12) + the 1rem under the heading: room for all of it */
+  /* The record peeks through the headroom and the 12px under the heading, stopping a few px
+     short of the heading's line box: in its leading, never on its letters. */
   .crate > li[data-active] .sleeve__disc {
-    transform: translateY(calc(var(--s) * -0.24));
+    transform: translateY(calc(var(--s) * -0.12 - 0.875rem));
   }
 
   .desk-wrap {

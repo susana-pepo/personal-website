@@ -37,7 +37,7 @@ export function crateOffsets(count: number, sleeve: number, width: number, focus
   return xs
 }
 
-/** A crate is this many sleeves tall on a desktop window (music.css): the sleeve, and the headroom its record peeks into. */
+/** A crate is this many sleeves tall at every size (music.css): the sleeve, and the headroom its record peeks into. */
 export const CRATE_HEIGHT_RATIO = 1.12
 
 /**

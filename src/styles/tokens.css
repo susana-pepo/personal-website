@@ -54,9 +54,14 @@
   --text-lede: 1.1875rem;
   --text-item: 1.125rem;
   --text-body: 1.0625rem;
+  /* The small content size, one step under the body: topics, a role's points, book notes, text
+     links. Meta and captions stay at --text-sm. */
+  --text-note: 0.9375rem;
   /* Large serif type sits a little tighter; the one weight never needs to be bolder.
      (The wordmark shares it.) A part's heading, near body size, keeps normal tracking. */
   --track-title: -0.025em;
+  /* Item titles in the sans at 500 sit a hair tighter, every one alike. */
+  --track-item: -0.005em;
   /* Between a page's groups in the panel: closer than the page's padding (--rhythm-section),
      so the small headings stay with what they head. */
   --rhythm-group: 2.5rem;
