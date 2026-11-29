@@ -78,8 +78,16 @@ describe('one app’s page', () => {
   const id = appRowId(app.id)
 
   it('is a region named by the app, whose name can take focus', () => {
-    expect(html).toContain(`<section id="${id}-page" class="app-page" aria-labelledby="${id}-title">`)
+    expect(html).toMatch(new RegExp(`<section id="${id}-page" class="app-page"[^>]* aria-labelledby="${id}-title">`))
     expect(html).toContain(`<h3 id="${id}-title" tabindex="-1">${esc(app.title)}</h3>`)
+  })
+
+  it('sets phone screens beside the words on desktop, and wide screens above them', () => {
+    // these sample screens are taller than wide
+    expect(html).toContain('data-screens="beside"')
+    const wide = { ...app, screens: app.screens.map((s) => ({ ...s, width: s.height, height: s.width })) }
+    const wideHtml = renderToStaticMarkup(createElement(AppPage, { app: wide, backLabel: apps.backLabel, onBack: noop }))
+    expect(wideHtml).toContain('data-screens="above"')
   })
 
   it('starts with the way back, then the name and facts, the screens, then the problem and what I did', () => {

@@ -148,7 +148,7 @@
 }
 
 /*
- * One sheet on desktop. About, Experience and the Bookshelf are read without scrolling: the
+ * One sheet on desktop. About, Experience, the Bookshelf and My apps are read without scrolling: the
  * sheet beside the room is as tall as the room allows, and these pages follow its height.
  * At 720px of sheet or more they are set exactly as everywhere else; below it, each step of
  * the page eases down together, in proportion, to its compact value at 600px:
@@ -171,7 +171,7 @@
     container: sheet / size;
   }
 
-  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"]) {
+  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"], [data-section="apps"]) {
     --sheet-dip: clamp(0px, 720px - 100cqh, 120px);
     --rhythm-section: calc(3rem - var(--sheet-dip) * 0.1333);
     --rhythm-group: calc(2.5rem - var(--sheet-dip) * 0.1333);
@@ -194,7 +194,7 @@
     line-height: calc(var(--text-lede) * 1.5 - var(--sheet-dip) * 0.0075);
   }
 
-  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"])
+  .panel__page:is([data-section="about"], [data-section="experience"], [data-section="bookshelf"], [data-section="apps"])
     > .panel__header {
     margin-bottom: var(--fit-title-gap);
   }

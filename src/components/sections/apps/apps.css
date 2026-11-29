@@ -331,6 +331,86 @@
   }
 }
 
+/* The screens and the story: one after the other on phones and tablets. */
+.app-page__body {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* While an app is open, at every size, the store's own way back ("‹ My apps") stands in for the
+   page title, so the title steps aside rather than say the same thing twice. It stays the page's
+   name for assistive tech. */
+.panel__page[data-section="apps"]:has(.apps[data-view="app"]) > .panel__header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tablets have the height to spare: phone screens stand a little taller (up to 30rem). */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .app-slider {
+    --slide-h: clamp(16rem, 44vh, 30rem);
+  }
+}
+
+/*
+ * Desktop: an app's page is read on one sheet, as About, Experience and the Bookshelf are.
+ * The screens take the
+ * height the rest of the page leaves (--fit-h, measured in AppPage.tsx), never under a floor
+ * that keeps them legible and never over their full size:
+ *
+ *  - Phone screens stand beside the words, top-aligned under the app's name: one whole screen
+ *    with the next peeking in, the column no wider than 45% of the page so the
+ *    words keep a comfortable measure.
+ *  - Wide screens run above the words, as wide as the height left allows (88% at most).
+ */
+@media (min-width: 1025px) {
+  /* The grid follows the sheet too: its rows keep the page's group rhythm (--rhythm-group,
+     panel-sections.css), and the icons come down from 7rem as the sheet shortens under 720px,
+     to about 4.25rem on a landscape iPad's sheet (about 540px), so the grid stays one sheet. */
+  .apps__list {
+    row-gap: var(--rhythm-group);
+  }
+
+  .apps__open .app-icon {
+    width: min(100%, calc(7rem - clamp(0px, 720px - 100cqh, 180px) * 0.25));
+  }
+
+  .app-page {
+    container-type: inline-size;
+  }
+
+  .app-page[data-screens="beside"] .app-page__body {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-lg);
+  }
+
+  /* One screen and a 2.25rem peek of the next, in a column of at most 45% of the page. */
+  .app-page[data-screens="beside"] .app-slider {
+    --peek: 2.25rem;
+    --slide-h: clamp(
+      15rem,
+      min(var(--fit-h, 33rem) - 8px, (45cqi - var(--peek) - var(--space-xs)) / var(--screen-ar)),
+      30rem
+    );
+    width: calc(var(--slide-h) * var(--screen-ar) + var(--space-xs) + var(--peek));
+  }
+
+  .app-page[data-screens="beside"] .app-page__story {
+    padding-top: var(--space-3xs);
+  }
+
+  .app-page[data-screens="above"] .app-slider__slide[data-shape="wide"] {
+    width: clamp(15rem, (var(--fit-h, 100cqi) - 8px) * var(--screen-ar), 88%);
+  }
+}
+
 /* ── Between the list and a page: the page rises in, the list fades back ── */
 .apps[data-moved] .app-page {
   animation: apps-in var(--dur-panel) var(--ease-out) both;

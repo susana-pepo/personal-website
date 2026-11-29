@@ -124,7 +124,7 @@ bold or an italic.
   `--rhythm-group × 1.25` apart; stacked on phones and tablets, a company sits about 28px over
   its own books. Beside its books on desktop, a company's years and place take a line each
   (no dot left hanging).
-- **One sheet on desktop:** About, Experience, the Bookshelf and Music are read without
+- **One sheet on desktop:** About, Experience, the Bookshelf, My apps and Music are read without
   scrolling on desktop (over 1024px). The sheet beside the room is as tall as the room allows,
   so these pages follow its height. Music fits by sizing its sleeves (`fitSleeve`). The other
   three use one measure, `--sheet-dip` (how far the sheet sits under 720px, 0 to 120px, read
@@ -346,6 +346,16 @@ bold or an italic.
   captions (each screen has alt text); a clip plays muted while in view, never with reduced
   motion. The slider keeps its own sideways gestures (`data-own-swipe`), so a swipe on it never
   turns the panel's section. Each app's colours live only in its icon and screens.
+  While an app is open, "‹ My apps" stands in for the page title at every size (the title stays
+  for assistive tech). On desktop, the grid and every app's page fit one sheet (the rule under
+  §3's "One sheet on desktop"): the grid's rows keep `--rhythm-group` and its icons come down
+  from 7rem as the sheet shortens under 720px (about 4.25rem on a landscape iPad). Phone apps set
+  their screens beside the words: one whole screen and a 2.25rem peek of the next, in a column
+  of at most 45% of the page, as tall as the sheet leaves (`--fit-h`, measured in `AppPage.tsx`),
+  15–30rem. The wide web app keeps its screens above the words, as wide as the height left
+  allows (15rem to 88%). Portrait tablets keep the stacked page with phone screens up to 30rem
+  tall; phones keep it as it was. Checked at 1180×820, 1280×800, 1366×1024, 1440×900, 1536×864,
+  1920×1080, 820×1180 and 390×844.
 - **Things I've built (Work): her tablet.** A tablet in landscape, drawn front-on in CSS (no
   photo): a thin matte champagne aluminium edge with a highlight on its right side (the lamp is
   upper right), an even ink bezel with a camera dot on the long top edge, resting in a small walnut

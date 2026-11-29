@@ -7,7 +7,6 @@ import { preloadSections } from './components/sections/registry'
 import { whenRested } from './scene/entrance'
 import { useScenePlayback } from './hooks/useScenePlayback'
 import { useSection } from './hooks/useSection'
-import { useDocumentTitle } from './hooks/useDocumentTitle'
 import './App.css'
 
 export function App() {
@@ -17,8 +16,6 @@ export function App() {
   const playback = useScenePlayback(videoRef, stageRef)
   // The masthead spot where the room draws its scene control.
   const [sceneSlot, setSceneSlot] = useState<HTMLDivElement | null>(null)
-
-  useDocumentTitle(section)
 
   useEffect(() => {
     // The sections load once the page has rested after its entrance (scene/entrance.ts), at an
