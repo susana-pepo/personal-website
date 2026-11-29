@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { closeSection } from '../../../lib/router'
-import { whenSettled } from '../../../scene/entrance'
+import { whenRested } from '../../../scene/entrance'
 import { Genie } from './genie'
 import './genie.css'
 
@@ -44,7 +44,7 @@ export function useGenie(
     if (!dialog || !canvas || typeof window.matchMedia !== 'function') return
     const genie = new Genie({ dialog, canvas, dress })
     genieRef.current = genie
-    genie.start(whenSettled())
+    genie.start(whenRested())
 
     // Escape while the genie carries the panel: always our own close, so the pour can turn
     // round (Chrome may otherwise close the dialog on the spot, with no pour back).

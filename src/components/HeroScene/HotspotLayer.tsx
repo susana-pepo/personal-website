@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { content } from '../../content/content'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { dismissDiscoveryHint } from '../../lib/discovery'
 import { hrefFor } from '../../lib/router'
+import { ENTRANCE } from '../../scene/entrance'
 import { HOTSPOTS, HOVER_ZONES, SCENE_HEIGHT, SCENE_WIDTH, pctX, pctY, toPathData, type Hotspot, type HotspotAction } from '../../scene/hotspots'
 import { purrHover, purrPat, purrStroke } from '../../audio/purr'
 import { GlimmerCursor } from './GlimmerCursor'
@@ -228,7 +229,8 @@ export function HotspotLayer({ onActiveChange, onPressChange, onAction, onFocusO
 
       <GlimmerCursor kind={hand} pressed={handPressed} />
 
-      <div className="hotspot-labels" aria-hidden="true">
+      {/* --greet-at: when her greeting rises in, counted from the reveal (scene/entrance.ts) */}
+      <div className="hotspot-labels" aria-hidden="true" style={{ '--greet-at': `${ENTRANCE.greetingAt}ms` } as CSSProperties}>
         {HOTSPOTS.map((hotspot) => {
           // Glimmers (the cat, the lamp, the piano) have no label: their cursor and their own
           // answer say it (src/scene/glimmers.ts). Screen readers still get each one's name.

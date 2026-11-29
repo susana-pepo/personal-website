@@ -183,27 +183,36 @@
   font-size: clamp(12px, 1.05cqi, 17px);
 }
 
-/* Her greeting itself is brief: the same float, over 3 s, so it has faded before her second line. */
+/* Her greeting itself is brief: the same float, over 3 s, so it has faded before her second line.
+   It is in the page from the start and counts its delay (--greet-at, scene/entrance.ts) from the
+   reveal: until then it waits, unseen, on its first frame, like the room (the entrance gate below). */
 .hotspot-labels .hotspot-label--speech[data-visible][data-greeting][data-brief] > .hotspot-label__text {
   animation-duration: 3s;
+  animation-delay: var(--greet-at, 550ms);
+}
+
+:root:not([data-entered]) .hotspot-labels .hotspot-label--speech:is([data-brief], .hotspot-label--follow) > .hotspot-label__text {
+  animation-play-state: paused;
 }
 
 /* Her second line on arrival ("Make yourself at home…"): the very same float, in the same place,
    starting as the greeting is almost gone (at 2.3 s it's down to a third and fading out), so the
-   two hand over without overlapping (GREETING_FOR_MS in HeroScene.tsx covers both). */
+   two hand over without overlapping (ENTRANCE.greetingFor in scene/entrance.ts covers both). */
 .hotspot-labels .hotspot-label--speech.hotspot-label--follow[data-visible][data-greeting] {
   pointer-events: none;
 }
 
 .hotspot-labels .hotspot-label--speech.hotspot-label--follow[data-visible][data-greeting] > .hotspot-label__text {
-  animation-delay: 2.3s;
+  animation-delay: calc(var(--greet-at, 550ms) + 2.3s);
 }
 
 @keyframes greet-float {
   /* continuous: it rises in, and from the moment it's there it slowly fades as it floats on
-     (about 80% by 2 s, 30% by 3.5 s): never held, never cut */
+     (about 80% by 2 s, 30% by 3.5 s): never held, never cut. It starts a hair above 0, unseen, so
+     its glass is already painted while it waits for its moment (from 0 it would be painted on its
+     first frame, and her first words would stutter). */
   0% {
-    opacity: 0;
+    opacity: 0.001;
     filter: blur(3px);
     transform: translateY(1.1em) scale(0.96);
   }

@@ -161,9 +161,10 @@
   transform: scale(0.92);
 }
 
+/* from 0.001, not 0: unseen, but painted while it waits, so it never stalls a frame on arrival */
 @keyframes hint-in {
   from {
-    opacity: 0;
+    opacity: 0.001;
     transform: translateY(4px);
   }
   to {

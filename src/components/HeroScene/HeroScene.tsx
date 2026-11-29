@@ -34,7 +34,7 @@ import { WindowLife } from './window/WindowLife'
 import { WindowView } from './window/WindowView'
 import { SceneControl } from './controls/SceneControl'
 import { timeAt, type TimeOfDay } from '../../scene/windowViews'
-import { ENTRANCE_MAX_WAIT_MS, ENTRANCE_SETTLE_MS, entranceImages, sceneReady, whenEntered, whenSettled } from '../../scene/entrance'
+import { ENTRANCE, ENTRANCE_MAX_WAIT_MS, ENTRANCE_REST_MS, ENTRANCE_SETTLE_MS, entranceImages, framesSteady, sceneReady, whenEntered, whenSettled } from '../../scene/entrance'
 import { WeatherLayer, WeatherSky } from './window/WeatherLayer'
 import { DEFAULT_WEATHER, WEATHER_CHOICES, WEATHER_WORDS, isWeather, type Weather } from '../../scene/weather'
 import './HeroScene.css'
@@ -106,11 +106,10 @@ const lampName = (step: number) => {
 }
 /** How often the window checks the visitor's clock (a new hour may bring a new view). */
 const CLOCK_CHECK_MS = 60_000
-/** Her greeting on a first visit: how long into the entrance it rises in, and how long it stays. */
-const GREETING_IN_MS = 550
-// her brief greeting (3 s float) and then her second line (2.3 s in, as the greeting is almost
-// gone, the 4.6 s greet-float): HotspotSpeech.css
-const GREETING_FOR_MS = 7000
+/** Her greeting on a first visit: how long into the entrance it rises in, and how long it stays
+ * (her brief greeting, a 3 s float, then her second line 2.3 s in, as the greeting is almost gone,
+ * the 4.6 s greet-float: HotspotSpeech.css). Part of the entrance's timeline (scene/entrance.ts). */
+const { greetingAt: GREETING_IN_MS, greetingFor: GREETING_FOR_MS } = ENTRANCE
 const OVERLAY_OF = new Map(HOTSPOTS.flatMap((h) => (h.overlay ? [[h.id, h.overlay] as const] : [])))
 /** Each object's left and right edge on the canvas, to bring it into view on a phone's or tablet's panning room. */
 const SPAN_OF = new Map(
@@ -203,16 +202,17 @@ export function HeroScene({ stageRef, videoRef, playback, controlSlot }: HeroSce
   // Her greeting ("Hey there, I'm Susana"), then her second line, are part of the entrance: they
   // float up as the room arrives and play through to the end, whatever the visitor points at
   // meanwhile (nothing interrupts them). After that she speaks when she's hovered.
-  const [greetingOn, setGreetingOn] = useState(false)
+  // Both are in the page from the first render, held on their first (unseen) frame until the
+  // reveal, and their CSS counts GREETING_IN_MS from it (HotspotSpeech.css): nothing has to be
+  // rendered at the moment she starts speaking, so her first words never stutter.
+  const [greetingOn, setGreetingOn] = useState(true)
   // Her greeting's time has passed (whether or not it showed): the glimmers' hints may begin.
   const [greetingOver, setGreetingOver] = useState(false)
   useEffect(() => {
     let live = true
-    let on: number | undefined
     let off: number | undefined
     void whenEntered().then(() => {
       if (!live) return
-      on = window.setTimeout(() => setGreetingOn(true), GREETING_IN_MS)
       off = window.setTimeout(() => {
         setGreetingOn(false)
         setGreetingOver(true)
@@ -220,7 +220,6 @@ export function HeroScene({ stageRef, videoRef, playback, controlSlot }: HeroSce
     })
     return () => {
       live = false
-      window.clearTimeout(on)
       window.clearTimeout(off)
     }
   }, [])
@@ -267,16 +266,15 @@ export function HeroScene({ stageRef, videoRef, playback, controlSlot }: HeroSce
     const root = document.documentElement
     if (root.dataset.entered !== undefined) return
     let cancelled = false
-    void sceneReady(entranceImages(timeAt(new Date())), ENTRANCE_MAX_WAIT_MS).then(() => {
-      if (cancelled) return
-      // two frames, so the decoded pictures are painted before the fade starts
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          root.dataset.entered = ''
-          window.setTimeout(() => (root.dataset.settled = ''), ENTRANCE_SETTLE_MS)
-        }),
-      )
-    })
+    void sceneReady(entranceImages(timeAt(new Date())), ENTRANCE_MAX_WAIT_MS)
+      // the room is painted, unseen (at 0.001), before the fade starts: it waits for steady frames
+      .then(() => framesSteady())
+      .then(() => {
+        if (cancelled) return
+        root.dataset.entered = ''
+        window.setTimeout(() => (root.dataset.settled = ''), ENTRANCE_SETTLE_MS)
+        window.setTimeout(() => (root.dataset.rested = ''), ENTRANCE_REST_MS)
+      })
     return () => {
       cancelled = true
     }

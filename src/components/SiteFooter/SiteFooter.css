@@ -820,16 +820,20 @@ a.player__title:hover {
 /* opacity and a hair of scale only: a blur over the whole room (its video, the lamp's light,
    every animated object) is too heavy for the graphics card on a large Retina screen, which
    then drops parts of the picture for a frame (a flicker) */
+/* It starts a hair above 0, unseen on the page's dark ground: a room at opacity 0 isn't painted
+   at all, so the browser would decode and paint every picture in it on the fade's first frame
+   (a stall of half a second on a large screen). At 0.001 it is painted, whole, while it waits. */
 @keyframes room-in {
   from {
-    opacity: 0;
+    opacity: 0.001;
     transform: scale(0.99);
   }
 }
 
+/* (from 0.001 for the same reason as room-in: the header and the player are painted while they wait) */
 @keyframes rise-in {
   from {
-    opacity: 0;
+    opacity: 0.001;
     transform: translateY(6px);
   }
 }
@@ -860,13 +864,13 @@ a.player__title:hover {
 @media (prefers-reduced-motion: reduce) {
   @keyframes room-in {
     from {
-      opacity: 0;
+      opacity: 0.001;
     }
   }
 
   @keyframes rise-in {
     from {
-      opacity: 0;
+      opacity: 0.001;
     }
   }
 

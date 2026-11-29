@@ -210,8 +210,12 @@ export class Genie {
 
   // ── preparing, at idle ──
 
-  /** Starts watching: prepares once the room is at rest, and again whenever the glass may change. */
-  start(whenSettled: Promise<void>) {
+  /**
+   * Starts watching: prepares once the page has rested (her opening lines are over: painting the
+   * glass blocks the main thread for a while, and would stall the entrance), and again whenever
+   * the glass may change. Changes before then only mark it stale.
+   */
+  start(whenRested: Promise<void>) {
     let resizeTimer = 0
     const onResize = () => {
       window.clearTimeout(resizeTimer)
@@ -237,14 +241,21 @@ export class Genie {
     }
     let live = true
     this.disposers.push(() => (live = false))
-    whenSettled.then(() => live && this.schedulePrepare(1200))
+    whenRested.then(() => {
+      if (!live) return
+      this.rested = true
+      this.schedulePrepare(400)
+    })
   }
+
+  /** The page has rested after its entrance: until then nothing is prepared. */
+  private rested = false
 
   private idleHandle = 0
   private delayTimer = 0
   /** Prepares at the next idle moment (after `delay`), unless a panel is out: then after it closes. */
   schedulePrepare(delay = 0) {
-    if (!Genie.eligible()) return
+    if (!Genie.eligible() || !this.rested) return
     const cancel = window.cancelIdleCallback ?? window.clearTimeout
     if (this.idleHandle) cancel(this.idleHandle)
     this.idleHandle = 0
