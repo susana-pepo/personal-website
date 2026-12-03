@@ -122,6 +122,8 @@ export interface Employer {
   name: string
   location: string
   period: string
+  /** One colour for every book in this pile, so it looks the same wherever it sits. Leave out to take the desk's bindings in turn. */
+  colour?: BookColour
   /** Newest first: the books of this employer's pile, the latest on top. */
   roles: ExperienceRole[]
 }

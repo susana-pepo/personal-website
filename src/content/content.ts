@@ -232,6 +232,26 @@ export const content: SiteContent = {
     // Newest first. Each employer heads a pile of its roles, the latest on top.
     employers: [
       {
+        name: 'Musora',
+        location: 'Abbotsford, Canada',
+        period: 'December 2026 to present',
+        colour: 'terracotta',
+        roles: [
+          {
+            id: 'product-manager-songs',
+            stage: 'Choosing the songs',
+            title: 'Product Manager, Songs',
+            period: 'December 2026 to present',
+            points: [
+              'Own the song catalogue across Musora’s music learning brands: which songs we add and why, guided by what learners ask for, how songs perform and what licensing allows.',
+              'Keep song rights and licensing clear, and plan song releases with the media and education teams.',
+              'Help shape the Songs experience in the app, including interactive notation.',
+            ],
+            skills: ['Product management', 'Catalogue strategy', 'Music licensing', 'Release planning'],
+          },
+        ],
+      },
+      {
         name: 'Learnfield GmbH',
         location: 'Berlin, Germany',
         period: 'April 2022 to October 2026',
@@ -266,22 +286,6 @@ export const content: SiteContent = {
             period: 'April 2022 to October 2022',
             points: ['Designed and scripted self-paced courses and interactive lessons with educators and subject experts.'],
             skills: ['Instructional design', 'Course design', 'Video-based learning'],
-          },
-        ],
-      },
-      {
-        // From LinkedIn: "Teacher", full-time, with "Editorial Consulting and Curriculum Development".
-        name: 'Johannesstift Diakonie',
-        location: 'Berlin, Germany',
-        period: 'January 2020 to April 2022',
-        roles: [
-          {
-            id: 'music-teacher',
-            stage: 'Teaching music',
-            title: 'Music Teacher',
-            period: 'January 2020 to April 2022',
-            points: ['Taught music, and worked on editorial consulting and curriculum development.'],
-            skills: ['Music education', 'Curriculum development', 'Editorial consulting'],
           },
         ],
       },

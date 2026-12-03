@@ -1,7 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { content } from "../../content/content";
 import type {
-  BookColour,
   EducationEntry,
   ExperienceRole,
 } from "../../content/types";
@@ -14,8 +13,6 @@ const TOOLKIT = "toolkit";
 const CV = "cv";
 const EDUCATION = "education";
 const tabId = (item: { id: string }) => `cv-tab-${item.id}`;
-/** Books for employers after the latest, so each pile reads as its own (the latest takes the desk's bindings in turn). */
-const EARLIER_COLOURS: (BookColour | undefined)[] = ["terracotta", "rose"];
 const pageId = (item: { id: string }) => `cv-page-${item.id}`;
 
 interface PileItem extends DeskItem {
@@ -53,8 +50,8 @@ export default function ExperienceSection() {
               title: spineTitle(role.title),
               byline: startYear(role.period),
               label: `${role.title}, ${role.period}`,
-              // The latest employer takes the desk's bindings in turn; earlier ones their own colour.
-              colour: EARLIER_COLOURS[e - 1],
+              // An employer with its own colour keeps it wherever it sits; one without takes the desk's bindings in turn.
+              colour: employer.colour,
               role,
             }),
           ),
