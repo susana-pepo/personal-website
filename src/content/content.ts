@@ -366,6 +366,9 @@ export const content: SiteContent = {
     // the real spine colour as a hex value, picked from the cover. Heights are the editions' formats:
     // 23 cm literary paperbacks, 19 cm pocket editions (Debolsillo, Booket), 24 cm hardbacks.
     books: withNotes([
+      // The first book here stands face out; the ones after it show their spines.
+      // Chelsea Green paperback.
+      { title: 'Thinking in Systems', author: 'Donella H. Meadows', shelf: 'reading', kind: 'paperback', cover: '/media/books/thinking-in-systems.webp', heightMm: 229, spineColour: '#ffffff' },
       // Debolsillo edition.
       { title: 'El infinito en un junco', author: 'Irene Vallejo', shelf: 'reading', kind: 'paperback', cover: '/media/books/el-infinito-en-un-junco.webp', heightMm: 190, spineColour: '#fefbe8' },
 
